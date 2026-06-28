@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تفاصيل السيارة — معرض السيارات الوطني</title>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&family=Bebas+Neue&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .detail-grid{display:grid;grid-template-columns:1fr 380px;gap:28px;max-width:1200px;margin:28px auto;padding:0 20px}
+    .img-box{background:white;border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow-sm);aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;font-size:120px;position:relative}
+    .img-box img{width:100%;height:100%;object-fit:cover}
+    .info-card{background:white;border-radius:var(--r-lg);padding:24px;box-shadow:var(--shadow-sm);height:fit-content;position:sticky;top:90px}
+    .price-big{font-size:32px;font-weight:900;color:var(--primary);margin:10px 0}
+    .spec-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}
+    .spec-item{background:var(--bg-light);border-radius:var(--r-md);padding:12px;display:flex;align-items:center;gap:8px}
+    .spec-item .s-ic{font-size:18px}
+    .spec-item .s-lbl{font-size:11px;color:var(--text-muted)}
+    .spec-item .s-val{font-size:13px;font-weight:600;color:var(--text-dark)}
+    .desc-section{background:white;border-radius:var(--r-lg);padding:24px;box-shadow:var(--shadow-sm);margin-top:20px}
+    .reviews-section{background:white;border-radius:var(--r-lg);padding:24px;box-shadow:var(--shadow-sm);margin-top:20px}
+    .review-card{border:1px solid var(--border);border-radius:var(--r-md);padding:16px;margin-bottom:12px}
+    .review-card:last-child{margin-bottom:0}
+    .review-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+    .reviewer-name{font-weight:600;font-size:14px}
+    .review-stars{color:#f59e0b;font-size:16px}
+    .review-date{font-size:12px;color:var(--text-muted)}
+    .review-text{font-size:13px;color:var(--text-light);line-height:1.7}
+    .rating-avg{display:flex;align-items:center;gap:16px;padding:16px;background:var(--bg-light);border-radius:var(--r-md);margin-bottom:20px}
+    .avg-num{font-size:48px;font-weight:900;color:var(--text-dark);line-height:1}
+    .avg-stars{font-size:22px}
+    .write-review{background:var(--bg-light);border-radius:var(--r-md);padding:18px;margin-top:16px}
+    .star-select{display:flex;gap:6px;margin:8px 0}
+    .star-btn{font-size:24px;cursor:pointer;opacity:0.4;transition:.2s;background:none;border:none;padding:0}
+    .star-btn.active,.star-btn:hover{opacity:1}
+    @media(max-width:900px){.detail-grid{grid-template-columns:1fr}.info-card{position:static}}
+  </style>
+</head>
+<body>
+<div class="toast-container" id="toastContainer"></div>
+<div class="loading-overlay" id="loadingOverlay" style="display:none"><div class="spinner"></div></div>
+
+<!-- TOPBAR -->
+<div class="topbar"><div class="topbar-inner">
+  <div class="topbar-contact"><span>📞 <span class="site-phone"></span></span></div>
+  <div class="topbar-links"><a href="index.html">الرئيسية</a><a href="admin/login.html">الإدارة</a></div>
+</div></div>
+
+<!-- HEADER -->
+<header class="header"><div class="header-inner">
+  <a href="index.html" class="logo">
+    <div class="logo-icon">🚘</div>
+    <div class="logo-text"><span class="main site-name">CAR STORE</span><span class="sub">معرض السيارات</span></div>
+  </a>
+  <nav class="nav">
+    <a href="index.html">الرئيسية</a>
+    <a href="cars.html" class="active">السيارات</a>
+    <a href="cars.html?featured=1">المميزة</a>
+  </nav>
+  <div class="header-search">
+    <span class="s-icon">🔍</span>
+    <input type="text" placeholder="ابحث عن سيارة..." oninput="onHeaderSearch(this.value)">
+    <div id="searchDropdown" class="search-dropdown"></div>
+  </div>
+  <div class="header-actions">
+    <a href="wishlist.html" class="icon-btn" title="المفضلة">♥</a>
+    <a href="cart.html" class="icon-btn" style="position:relative">🛒<span class="badge-dot cart-count" style="display:none">0</span></a>
+    <button id="loginBtn" class="btn btn-primary btn-sm" onclick="openLoginModal()">تسجيل الدخول</button>
+    <div id="userMenu" style="display:none;align-items:center;gap:8px">
+      <a href="profile.html" class="btn btn-outline btn-sm">👤 <span id="userName"></span></a>
+      <button class="btn btn-sm" style="background:var(--bg-light);border:1px solid var(--border)" onclick="logout()">خروج</button>
+    </div>
+  </div>
+</div></header>
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb"><div class="bc-inner">
+  <a href="index.html">الرئيسية</a> <span>›</span>
+  <a href="cars.html">السيارات</a> <span>›</span>
+  <span id="bcCarName">تفاصيل السيارة</span>
+</div></div>
+
+<!-- CONTENT -->
+<div class="detail-grid">
+  <!-- LEFT COLUMN -->
+  <div>
+    <!-- IMAGE -->
+    <div class="img-box" id="carImgBox">🚗</div>
+
+    <!-- DESCRIPTION -->
+    <div class="desc-section" id="descSection" style="display:none">
+      <h3 style="margin-bottom:14px;font-size:18px">📄 وصف السيارة</h3>
+      <p id="carDesc" style="font-size:14px;color:var(--text-light);line-height:1.9"></p>
+    </div>
+
+    <!-- REVIEWS -->
+    <div class="reviews-section">
+      <h3 style="margin-bottom:16px;font-size:18px">⭐ التقييمات والمراجعات</h3>
+      <div class="rating-avg" id="ratingAvg">
+        <div><div class="avg-num" id="avgNum">—</div><div class="avg-stars" id="avgStars"></div><div style="font-size:12px;color:var(--text-muted);margin-top:4px" id="reviewCount"></div></div>
+        <div style="flex:1" id="ratingBars"></div>
+      </div>
+      <div id="reviewsList"><div class="empty"><div class="ei">⭐</div><h3>لا توجد تقييمات بعد</h3></div></div>
+
+      <!-- WRITE REVIEW -->
+      <div class="write-review" id="writeReviewBox" style="display:none">
+        <h4 style="margin-bottom:12px;font-size:14px">✏️ اكتب تقييمك</h4>
+        <div class="star-select" id="starSelect">
+          <button class="star-btn" data-v="1" onclick="setRating(1)">⭐</button>
+          <button class="star-btn" data-v="2" onclick="setRating(2)">⭐</button>
+          <button class="star-btn" data-v="3" onclick="setRating(3)">⭐</button>
+          <button class="star-btn" data-v="4" onclick="setRating(4)">⭐</button>
+          <button class="star-btn" data-v="5" onclick="setRating(5)">⭐</button>
+        </div>
+        <textarea id="reviewText" class="form-control" placeholder="شاركنا رأيك في هذه السيارة..." style="margin-top:10px;min-height:80px"></textarea>
+        <button class="btn btn-primary btn-sm" style="margin-top:10px" onclick="submitReview()">إرسال التقييم</button>
+      </div>
+      <div id="loginToReview" style="display:none;text-align:center;padding:14px;font-size:13px;color:var(--text-muted)">
+        <a href="#" onclick="openLoginModal()" style="color:var(--primary);font-weight:600">سجّل الدخول</a> لتتمكن من تقييم السيارة
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT COLUMN (INFO CARD) -->
+  <div>
+    <div class="info-card" id="infoCard">
+      <div style="height:200px;display:flex;align-items:center;justify-content:center"><div class="spinner"></div></div>
+    </div>
+
+    <!-- SIMILAR CARS -->
+    <div style="background:white;border-radius:var(--r-lg);padding:20px;box-shadow:var(--shadow-sm);margin-top:20px">
+      <h4 style="margin-bottom:14px;font-size:15px">🚗 سيارات مشابهة</h4>
+      <div id="similarCars"><div style="text-align:center;color:var(--text-muted);font-size:13px">جارٍ التحميل...</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ORDER MODAL -->
+<div class="modal-overlay" id="orderModal" style="display:none">
+  <div class="modal">
+    <div class="modal-header"><div class="modal-title">🚗 طلب حجز / شراء</div><div class="modal-close" onclick="closeModal('orderModal')">✕</div></div>
+    <div class="modal-body">
+      <input type="hidden" id="orderCarId">
+      <div style="background:var(--bg-light);border-radius:var(--r-md);padding:16px;margin-bottom:20px">
+        <div style="font-size:13px;color:var(--text-muted)">السيارة المختارة</div>
+        <div id="orderCarName" style="font-size:17px;font-weight:700;margin-top:4px"></div>
+        <div id="orderCarPrice" style="font-size:20px;font-weight:700;color:var(--primary);margin-top:6px"></div>
+      </div>
+      <div class="form-group"><label class="form-label">نوع الطلب</label>
+        <select id="orderType" class="form-control"><option value="حجز">🔖 حجز (عربون 10%)</option><option value="شراء">💰 شراء مباشر</option></select></div>
+      <div class="form-group"><label class="form-label">رقم الهاتف <span class="req">*</span></label>
+        <input type="tel" id="orderPhone" class="form-control" placeholder="09xxxxxxxxx"></div>
+      <div class="form-group"><label class="form-label">ملاحظات</label>
+        <textarea id="orderNotes" class="form-control" placeholder="ملاحظات..."></textarea></div>
+    </div>
+    <div class="modal-footer">
+      <button id="submitOrderBtn" class="btn btn-primary" onclick="submitOrder()">✅ تأكيد الطلب</button>
+      <button class="btn btn-outline" onclick="closeModal('orderModal')">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<!-- LOGIN MODAL -->
+<div class="modal-overlay" id="loginModal" style="display:none">
+  <div class="modal" style="max-width:460px">
+    <div class="modal-header"><div class="modal-title">🔑 تسجيل الدخول</div><div class="modal-close" onclick="closeModal('loginModal')">✕</div></div>
+    <div class="modal-body">
+      <form data-action="login" onsubmit="handleLogin(event)">
+        <div class="form-group"><label class="form-label">البريد الإلكتروني</label><input name="email" type="email" class="form-control" required></div>
+        <div class="form-group"><label class="form-label">كلمة المرور</label><input name="password" type="password" class="form-control" required></div>
+        <button type="submit" class="btn btn-primary btn-block">دخول</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer style="background:var(--secondary);color:rgba(255,255,255,0.6);text-align:center;padding:20px;font-size:13px;margin-top:40px">
+  جميع الحقوق محفوظة © 2024 — معرض السيارات الوطني
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/axios@1.6.0/dist/axios.min.js"></script>
+<script src="js/app.js"></script>
+<script>
+  let car = null;
+  let selectedRating = 0;
+
+  function setRating(v) {
+    selectedRating = v;
+    document.querySelectorAll('.star-btn').forEach((b,i) => b.classList.toggle('active', i < v));
+  }
+
+  async function loadCarDetail() {
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get('id');
+    if (!id) { window.location.href = 'cars.html'; return; }
+    loading(true);
+    try {
+      const r = await http.get(API.cars, { params: { action: 'get', id } });
+      if (!r.data.success) { toast('لم يتم العثور على السيارة', 'error'); return; }
+      car = r.data.data;
+      renderCarDetail();
+      loadSimilar();
+      // increment view
+      http.post(`${API.cars}?action=increment_view`, { id }).catch(()=>{});
+    } catch(e) { toast('فشل تحميل البيانات', 'error'); }
+    finally { loading(false); }
+  }
+
+  function renderCarDetail() {
+    document.title = `${car.brand} ${car.model} ${car.year} — معرض السيارات`;
+    document.getElementById('bcCarName').textContent = `${car.brand} ${car.model} ${car.year}`;
+
+    // Image
+    const imgBox = document.getElementById('carImgBox');
+    if (car.image_url) {
+      imgBox.innerHTML = `<img src="${car.image_url}" alt="${car.brand} ${car.model}" style="width:100%;height:100%;object-fit:cover">`;
+    }
+
+    // Description
+    if (car.description) {
+      document.getElementById('descSection').style.display = 'block';
+      document.getElementById('carDesc').textContent = car.description;
+    }
+
+    // Info card
+    const statusMap = { 'متاح': 'available', 'محجوز': 'reserved', 'مباع': 'sold' };
+    const infoCard = document.getElementById('infoCard');
+    infoCard.innerHTML = `
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">
+        <span style="font-size:13px;color:var(--text-muted)">${car.brand}</span>
+        <span class="car-badge badge-${statusMap[car.status]||'available'}">${car.status}</span>
+      </div>
+      <h2 style="font-size:22px;font-weight:800;margin-bottom:4px">${car.model} ${car.year}</h2>
+      ${car.avg_rating > 0 ? `<div style="font-size:14px;margin-bottom:6px">${'⭐'.repeat(Math.round(car.avg_rating))} <span style="color:var(--text-muted);font-size:12px">(${car.review_count} تقييم)</span></div>` : ''}
+      <div class="price-big">${fPrice(car.price)}</div>
+      ${car.is_featured ? '<div style="background:#fff8e1;border:1px solid #f59e0b;border-radius:8px;padding:8px 12px;font-size:12px;color:#b45309;margin-bottom:14px">⭐ سيارة مميزة</div>' : ''}
+      <div class="spec-grid">
+        <div class="spec-item"><span class="s-ic">📅</span><div><div class="s-lbl">السنة</div><div class="s-val">${car.year}</div></div></div>
+        <div class="spec-item"><span class="s-ic">📍</span><div><div class="s-lbl">المسافة</div><div class="s-val">${fNum(car.mileage)} كم</div></div></div>
+        <div class="spec-item"><span class="s-ic">⛽</span><div><div class="s-lbl">الوقود</div><div class="s-val">${car.fuel_type}</div></div></div>
+        <div class="spec-item"><span class="s-ic">⚙️</span><div><div class="s-lbl">ناقل الحركة</div><div class="s-val">${car.transmission}</div></div></div>
+        ${car.color ? `<div class="spec-item"><span class="s-ic">🎨</span><div><div class="s-lbl">اللون</div><div class="s-val">${car.color}</div></div></div>` : ''}
+        ${car.engine_size ? `<div class="spec-item"><span class="s-ic">🔧</span><div><div class="s-lbl">المحرك</div><div class="s-val">${car.engine_size}</div></div></div>` : ''}
+        ${car.doors ? `<div class="spec-item"><span class="s-ic">🚪</span><div><div class="s-lbl">الأبواب</div><div class="s-val">${car.doors}</div></div></div>` : ''}
+        ${car.seats ? `<div class="spec-item"><span class="s-ic">💺</span><div><div class="s-lbl">المقاعد</div><div class="s-val">${car.seats}</div></div></div>` : ''}
+        ${car.vin ? `<div class="spec-item" style="grid-column:1/-1"><span class="s-ic">🔢</span><div><div class="s-lbl">رقم الهيكل (VIN)</div><div class="s-val" style="font-size:11px;font-family:monospace">${car.vin}</div></div></div>` : ''}
+      </div>
+      <div style="display:flex;gap:8px;margin-top:6px">
+        ${car.status === 'متاح' ? `<button class="btn btn-primary" style="flex:1" onclick="quickOrder(${car.id},'${car.brand} ${car.model}',${car.price})">🔖 احجز الآن</button>` : `<button class="btn btn-outline" style="flex:1" disabled>غير متاح</button>`}
+        <button class="btn btn-sm" style="background:var(--bg-light);border:1px solid var(--border);padding:10px 14px" onclick="addToCart(${car.id})" title="أضف للسلة">🛒</button>
+        <button class="btn btn-sm" style="background:var(--bg-light);border:1px solid var(--border);padding:10px 14px" onclick="toggleWish(${car.id},this)" title="المفضلة">♥</button>
+      </div>
+      <div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--border);font-size:12px;color:var(--text-muted);display:flex;gap:16px">
+        <span>👁️ ${fNum(car.views_count||0)} مشاهدة</span>
+        <span>📅 ${fDate(car.created_at)}</span>
+      </div>
+    `;
+
+    // Reviews
+    renderReviews();
+  }
+
+  function renderReviews() {
+    const reviews = car.reviews || [];
+    const rc = reviews.length;
+    const avgEl = document.getElementById('avgNum');
+    const starsEl = document.getElementById('avgStars');
+    const countEl = document.getElementById('reviewCount');
+
+    if (rc > 0) {
+      const avg = car.avg_rating || 0;
+      avgEl.textContent = avg.toFixed(1);
+      starsEl.textContent = '⭐'.repeat(Math.round(avg));
+      countEl.textContent = `${rc} تقييم`;
+    } else {
+      avgEl.textContent = '—';
+      countEl.textContent = 'لا توجد تقييمات';
+    }
+
+    const listEl = document.getElementById('reviewsList');
+    if (!rc) {
+      listEl.innerHTML = '<div class="empty"><div class="ei">⭐</div><h3>لا توجد تقييمات بعد</h3><p>كن أول من يقيّم هذه السيارة</p></div>';
+      return;
+    }
+    listEl.innerHTML = reviews.map(rv => `
+      <div class="review-card">
+        <div class="review-header">
+          <span class="reviewer-name">👤 ${rv.full_name||'مجهول'}</span>
+          <div>
+            <span class="review-stars">${'⭐'.repeat(rv.rating)}</span>
+            <span class="review-date"> — ${fDate(rv.created_at)}</span>
+          </div>
+        </div>
+        ${rv.comment ? `<p class="review-text">${rv.comment}</p>` : ''}
+      </div>
+    `).join('');
+  }
+
+  async function loadSimilar() {
+    try {
+      const r = await http.get(API.cars, { params: { action: 'list', brand: car.brand, limit: 3 } });
+      const el = document.getElementById('similarCars');
+      if (!r.data.success || !r.data.data.length) { el.innerHTML = '<div style="text-align:center;color:var(--text-muted);font-size:13px">لا توجد سيارات مشابهة</div>'; return; }
+      const filtered = r.data.data.filter(c => c.id != car.id).slice(0, 3);
+      if (!filtered.length) { el.innerHTML = '<div style="text-align:center;color:var(--text-muted);font-size:13px">لا توجد سيارات مشابهة</div>'; return; }
+      el.innerHTML = filtered.map(c => `
+        <a href="car-detail.html?id=${c.id}" style="display:flex;align-items:center;gap:10px;padding:10px;border-radius:var(--r-md);border:1px solid var(--border);margin-bottom:8px;text-decoration:none;color:inherit;transition:.2s" onmouseover="this.style.borderColor='var(--primary)'" onmouseout="this.style.borderColor='var(--border)'">
+          <div style="width:60px;height:45px;background:var(--bg-light);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0">
+            ${c.image_url ? `<img src="${c.image_url}" alt="${c.brand}" style="width:100%;height:100%;object-fit:cover;border-radius:6px">` : '🚗'}
+          </div>
+          <div>
+            <div style="font-size:13px;font-weight:600">${c.brand} ${c.model} ${c.year}</div>
+            <div style="font-size:12px;color:var(--primary);font-weight:700">${fPrice(c.price)}</div>
+          </div>
+        </a>
+      `).join('');
+    } catch(e) {}
+  }
+
+  async function submitReview() {
+    if (!state.customer) { openLoginModal(); return; }
+    if (!selectedRating) { toast('اختر عدد النجوم أولاً', 'warning'); return; }
+    const comment = document.getElementById('reviewText').value.trim();
+    try {
+      const r = await http.post(`${API.orders}?action=add_review`, { car_id: car.id, rating: selectedRating, comment });
+      if (r.data.success) {
+        toast('تم إرسال تقييمك بنجاح ✅', 'success');
+        document.getElementById('reviewText').value = '';
+        setRating(0);
+        loadCarDetail();
+      } else { toast(r.data.message, 'error'); }
+    } catch(e) { toast('فشل إرسال التقييم', 'error'); }
+  }
+
+  document.addEventListener('DOMContentLoaded', async () => {
+    await checkAuth();
+    loadSettings();
+    loadCarDetail();
+    // Show review form
+    setTimeout(() => {
+      if (state.customer) {
+        document.getElementById('writeReviewBox').style.display = 'block';
+      } else {
+        document.getElementById('loginToReview').style.display = 'block';
+      }
+    }, 600);
+  });
+</script>
+</body>
+</html>

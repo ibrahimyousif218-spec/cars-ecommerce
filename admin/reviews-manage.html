@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>إدارة التقييمات — لوحة التحكم</title>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&family=Bebas+Neue&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    :root{ --bg-primary:#080c10; --bg-secondary:#0f1419; --bg-card:#141b24; --bg-card2:#1a2332;
+           --border:#2a3a50; --accent:#e8b84b; --accent-glow:rgba(232,184,75,.15);
+           --text-primary:#e8edf5; --text-secondary:#8fa3bf; --text-muted:#4a6080;
+           --red:#e63946; --green:#2ec4b6; --blue:#4361ee; --sidebar-w:270px; --header-h:66px; }
+    body{background:var(--bg-primary);color:var(--text-primary);font-family:'Tajawal',sans-serif;direction:rtl;margin:0}
+    .layout{display:flex;min-height:100vh}
+    .sidebar{width:var(--sidebar-w);background:var(--bg-secondary);border-left:1px solid var(--border);position:fixed;top:0;right:0;height:100vh;display:flex;flex-direction:column;z-index:100}
+    .sidebar-logo{padding:22px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px}
+    .logo-ico{width:44px;height:44px;background:linear-gradient(135deg,var(--accent),#c99a30);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px}
+    .logo-t .m{font-family:'Bebas Neue';font-size:18px;color:var(--accent);letter-spacing:1px;display:block}
+    .logo-t .s{font-size:10px;color:var(--text-muted)}
+    .sidebar-nav{flex:1;padding:12px;overflow-y:auto}
+    .nav-sec{font-size:10px;font-weight:700;color:var(--text-muted);letter-spacing:2px;padding:12px 10px 6px}
+    .nav-item{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:10px;color:var(--text-secondary);font-size:13px;font-weight:500;transition:.2s;margin-bottom:2px;text-decoration:none}
+    .nav-item:hover{background:var(--accent-glow);color:var(--text-primary)}
+    .nav-item.active{background:linear-gradient(135deg,var(--accent-glow),rgba(232,184,75,.12));color:var(--accent);border-right:3px solid var(--accent)}
+    .nav-item .ic{font-size:16px;width:18px;text-align:center}
+    .sidebar-user{padding:14px 18px;border-top:1px solid var(--border);display:flex;align-items:center;gap:10px}
+    .u-ava{width:36px;height:36px;background:linear-gradient(135deg,var(--blue),var(--accent));border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700}
+    .u-info .name{font-size:12px;font-weight:600;color:var(--text-primary)}.u-info .role{font-size:10px;color:var(--accent)}
+    .logout-ico{width:30px;height:30px;border-radius:50%;background:rgba(230,57,70,.1);border:1px solid rgba(230,57,70,.2);color:var(--red);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:14px;margin-right:auto;transition:.2s}
+    .logout-ico:hover{background:var(--red);color:white}
+    .main{flex:1;margin-right:var(--sidebar-w);display:flex;flex-direction:column}
+    .header{height:var(--header-h);background:var(--bg-secondary);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 28px;gap:16px;position:sticky;top:0;z-index:50}
+    .header-title{font-size:20px;font-weight:700;flex:1}
+    .header-title span{color:var(--accent)}
+    .page{flex:1;padding:28px}
+    .stats-g{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:24px}
+    .s-card{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:16px;display:flex;align-items:center;gap:12px;cursor:pointer;transition:.2s}
+    .s-card:hover,.s-card.active-filter{border-color:var(--accent);background:var(--accent-glow)}
+    .s-ico{width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px}
+    .s-val{font-size:22px;font-weight:800}.s-lbl{font-size:11px;color:var(--text-muted);margin-top:2px}
+    .card{background:var(--bg-card);border:1px solid var(--border);border-radius:14px;overflow:hidden}
+    .card-head{padding:16px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .card-title{font-size:15px;font-weight:700}
+    .review-card{background:var(--bg-card2);border:1px solid var(--border);border-radius:12px;padding:18px;margin-bottom:12px;transition:.2s}
+    .review-card:hover{border-color:#344a63}
+    .review-header{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:12px}
+    .review-user{display:flex;align-items:center;gap:10px}
+    .r-ava{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--accent));display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;flex-shrink:0}
+    .r-name{font-size:14px;font-weight:600}
+    .r-car{font-size:12px;color:var(--text-muted);margin-top:2px}
+    .r-stars{color:#f59e0b;font-size:16px}
+    .r-text{font-size:13px;color:var(--text-secondary);line-height:1.7;margin-bottom:14px;padding:12px;background:var(--bg-card);border-radius:8px}
+    .r-actions{display:flex;gap:8px;align-items:center}
+    .r-date{font-size:11px;color:var(--text-muted);margin-right:auto}
+    .btn-xs{display:inline-flex;align-items:center;gap:4px;padding:5px 12px;border-radius:6px;font-family:'Tajawal';font-size:12px;font-weight:600;cursor:pointer;border:none;transition:.2s}
+    .btn-approve{background:rgba(46,196,182,.1);color:var(--green);border:1px solid rgba(46,196,182,.2)}
+    .btn-approve:hover{background:var(--green);color:#080c10}
+    .btn-reject{background:rgba(230,57,70,.1);color:var(--red);border:1px solid rgba(230,57,70,.2)}
+    .btn-reject:hover{background:var(--red);color:white}
+    .btn-s{background:var(--bg-card);color:var(--text-primary);border:1px solid var(--border)}
+    .btn-s:hover{border-color:var(--accent);color:var(--accent)}
+    .filter-tabs{display:flex;gap:8px;margin-bottom:20px}
+    .tab-btn{padding:7px 16px;border-radius:20px;font-family:Tajawal;font-size:13px;font-weight:600;cursor:pointer;border:1px solid var(--border);background:var(--bg-card2);color:var(--text-secondary);transition:.2s}
+    .tab-btn.active,.tab-btn:hover{background:var(--accent);color:#080c10;border-color:var(--accent)}
+    .badge{display:inline-flex;align-items:center;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:600}
+    .bg{background:rgba(46,196,182,.15);color:var(--green);border:1px solid rgba(46,196,182,.2)}
+    .by{background:rgba(232,184,75,.15);color:var(--accent);border:1px solid rgba(232,184,75,.2)}
+    .spinner{width:30px;height:30px;border:3px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin .8s linear infinite;margin:40px auto}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .toast-container{position:fixed;top:20px;left:20px;z-index:9999;display:flex;flex-direction:column;gap:8px}
+    .toast{background:var(--bg-card);border:1px solid #344a63;border-radius:10px;padding:12px 16px;display:flex;align-items:center;gap:10px;min-width:260px;box-shadow:0 10px 30px rgba(0,0,0,.5);animation:tin .3s ease}
+    @keyframes tin{from{opacity:0;transform:translateX(-20px)}to{opacity:1;transform:translateX(0)}}
+    .toast.s{border-right:4px solid var(--green)}.toast.e{border-right:4px solid var(--red)}
+    .star-avg{display:flex;align-items:center;gap:10px}
+    .avg-big{font-size:38px;font-weight:900;color:var(--accent);line-height:1}
+  </style>
+</head>
+<body>
+<div class="toast-container" id="toasts"></div>
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-ico">🚘</div>
+      <div class="logo-t"><span class="m">CAR STORE</span><span class="s">لوحة الإدارة</span></div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-sec">الرئيسية</div>
+      <a href="dashboard.html" class="nav-item"><span class="ic">📊</span>لوحة التحكم</a>
+      <a href="cars-manage.html" class="nav-item"><span class="ic">🚗</span>إدارة السيارات</a>
+      <a href="orders-manage.html" class="nav-item"><span class="ic">📋</span>الطلبات</a>
+      <div class="nav-sec">المستخدمون</div>
+      <a href="customers-manage.html" class="nav-item"><span class="ic">👥</span>العملاء</a>
+      <a href="reviews-manage.html" class="nav-item active"><span class="ic">⭐</span>التقييمات</a>
+      <div class="nav-sec">التقارير</div>
+      <a href="#" class="nav-item" onclick="window.open('../admin/api/cars.php?action=export_csv')"><span class="ic">📥</span>تصدير CSV</a>
+      <div class="nav-sec">الموقع</div>
+      <a href="../index.html" target="_blank" class="nav-item"><span class="ic">🌐</span>عرض الموقع</a>
+    </nav>
+    <div class="sidebar-user">
+      <div class="u-ava" id="adminAvatar">م</div>
+      <div class="u-info"><div class="name" id="adminName">المدير</div><div class="role">مدير النظام</div></div>
+      <div class="logout-ico" onclick="doLogout()" title="خروج">↗</div>
+    </div>
+  </aside>
+
+  <div class="main">
+    <div class="header">
+      <div class="header-title">إدارة <span>التقييمات</span></div>
+    </div>
+    <div class="page">
+
+      <!-- STATS -->
+      <div class="stats-g">
+        <div class="s-card" onclick="setFilter('all',this)">
+          <div class="s-ico" style="background:rgba(232,184,75,.1)">⭐</div>
+          <div><div class="s-val" id="sTotal">0</div><div class="s-lbl">إجمالي التقييمات</div></div>
+        </div>
+        <div class="s-card" onclick="setFilter('pending',this)">
+          <div class="s-ico" style="background:rgba(232,184,75,.1)">⏳</div>
+          <div><div class="s-val" id="sPending">0</div><div class="s-lbl">بانتظار الموافقة</div></div>
+        </div>
+        <div class="s-card" onclick="setFilter('approved',this)">
+          <div class="s-ico" style="background:rgba(46,196,182,.1)">✅</div>
+          <div><div class="s-val" id="sApproved">0</div><div class="s-lbl">معتمدة</div></div>
+        </div>
+        <div class="s-card">
+          <div class="s-ico" style="background:rgba(67,97,238,.1)">📊</div>
+          <div>
+            <div class="star-avg">
+              <span class="avg-big" id="avgRating">—</span>
+              <span style="font-size:20px" id="avgStars"></span>
+            </div>
+            <div class="s-lbl">متوسط التقييم</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FILTER TABS -->
+      <div class="filter-tabs">
+        <button class="tab-btn active" onclick="setFilter('all',null,this)">الكل</button>
+        <button class="tab-btn" onclick="setFilter('pending',null,this)">⏳ بانتظار الموافقة</button>
+        <button class="tab-btn" onclick="setFilter('approved',null,this)">✅ معتمدة</button>
+        <button class="tab-btn" onclick="setFilter('rejected',null,this)">❌ مرفوضة</button>
+      </div>
+
+      <!-- RATING FILTER -->
+      <div style="display:flex;gap:8px;margin-bottom:16px">
+        <span style="font-size:13px;color:var(--text-muted);align-self:center">تصفية بالنجوم:</span>
+        <button class="tab-btn active" id="starAll" onclick="setStarFilter(0,this)">الكل</button>
+        <button class="tab-btn" id="star5" onclick="setStarFilter(5,this)">⭐⭐⭐⭐⭐</button>
+        <button class="tab-btn" id="star4" onclick="setStarFilter(4,this)">⭐⭐⭐⭐</button>
+        <button class="tab-btn" id="star3" onclick="setStarFilter(3,this)">⭐⭐⭐</button>
+        <button class="tab-btn" id="star2" onclick="setStarFilter(2,this)">⭐⭐</button>
+        <button class="tab-btn" id="star1" onclick="setStarFilter(1,this)">⭐</button>
+      </div>
+
+      <div id="reviewsList"><div class="spinner"></div></div>
+
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/axios@1.6.0/dist/axios.min.js"></script>
+<script>
+  const http = axios.create({ baseURL: '../', withCredentials: true });
+  const ADMIN_API = 'admin/api/cars.php';
+  let allReviews = [];
+  let currentFilter = 'all';
+  let starFilter = 0;
+
+  function toast(msg, type='info') {
+    const c = document.getElementById('toasts');
+    const el = document.createElement('div');
+    el.className = `toast ${type==='success'?'s':type==='error'?'e':''}`;
+    el.innerHTML = `<span>${type==='success'?'✅':type==='error'?'❌':'ℹ️'}</span><span>${msg}</span>`;
+    c.appendChild(el);
+    setTimeout(()=>{ el.style.opacity='0'; el.style.transition='.3s'; setTimeout(()=>el.remove(),300); }, 3500);
+  }
+  function fDate(d){ if(!d) return '—'; return new Date(d).toLocaleDateString('ar-SA',{year:'numeric',month:'short',day:'numeric'}); }
+
+  async function checkAdmin() {
+    try {
+      const r = await http.get('admin/api/login.php?action=check');
+      if (!r.data.authenticated) { window.location.href='login.html'; return; }
+      document.getElementById('adminName').textContent = r.data.admin?.username || 'مدير';
+      document.getElementById('adminAvatar').textContent = (r.data.admin?.username||'م')[0].toUpperCase();
+    } catch(e) { window.location.href='login.html'; }
+  }
+
+  async function loadReviews() {
+    document.getElementById('reviewsList').innerHTML = '<div class="spinner"></div>';
+    try {
+      const r = await http.get(ADMIN_API, { params: { action:'reviews_list' } });
+      if (r.data.success) {
+        allReviews = r.data.data || [];
+        updateStats();
+        renderReviews();
+      }
+    } catch(e) { toast('فشل تحميل التقييمات','error'); }
+  }
+
+  function updateStats() {
+    const total = allReviews.length;
+    const pending = allReviews.filter(r => r.approved == 0 && r.approved !== -1).length;
+    const approved = allReviews.filter(r => r.approved == 1).length;
+    document.getElementById('sTotal').textContent = total;
+    document.getElementById('sPending').textContent = pending;
+    document.getElementById('sApproved').textContent = approved;
+    if (total) {
+      const avg = (allReviews.reduce((s,r)=>s+parseInt(r.rating),0)/total).toFixed(1);
+      document.getElementById('avgRating').textContent = avg;
+      document.getElementById('avgStars').textContent = '⭐'.repeat(Math.round(avg));
+    }
+  }
+
+  function setFilter(f, card, btn) {
+    currentFilter = f;
+    if (btn) {
+      document.querySelectorAll('.filter-tabs .tab-btn').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+    if (card) {
+      document.querySelectorAll('.s-card').forEach(c=>c.classList.remove('active-filter'));
+      card.classList.add('active-filter');
+    }
+    renderReviews();
+  }
+
+  function setStarFilter(n, btn) {
+    starFilter = n;
+    document.querySelectorAll('[id^="star"]').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    renderReviews();
+  }
+
+  function renderReviews() {
+    let list = allReviews;
+    // Apply status filter
+    if (currentFilter === 'pending')  list = list.filter(r => parseInt(r.approved) === 0);
+    if (currentFilter === 'approved') list = list.filter(r => parseInt(r.approved) === 1);
+    if (currentFilter === 'rejected') list = list.filter(r => parseInt(r.approved) === -1);
+    // Apply star filter
+    if (starFilter) list = list.filter(r => parseInt(r.rating) === starFilter);
+
+    const el = document.getElementById('reviewsList');
+    if (!list.length) {
+      el.innerHTML = `<div style="text-align:center;padding:60px 0;color:var(--text-muted)"><div style="font-size:50px;margin-bottom:12px">⭐</div>لا توجد تقييمات في هذه الفئة</div>`;
+      return;
+    }
+
+    el.innerHTML = list.map(rv => {
+      const initials = (rv.full_name||'؟').split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
+      const isApproved = parseInt(rv.approved) === 1;
+      const isPending  = parseInt(rv.approved) === 0;
+      const isRejected = parseInt(rv.approved) === -1;
+      return `
+        <div class="review-card" id="rv-${rv.id}">
+          <div class="review-header">
+            <div class="review-user">
+              <div class="r-ava">${initials}</div>
+              <div>
+                <div class="r-name">${rv.full_name||'مجهول'}</div>
+                <div class="r-car">🚗 ${rv.brand||'—'} ${rv.model||''} ${rv.year||''}</div>
+              </div>
+            </div>
+            <div style="text-align:left">
+              <div class="r-stars">${'⭐'.repeat(parseInt(rv.rating)||0)}</div>
+              <div style="font-size:11px;color:var(--text-muted);margin-top:4px">${fDate(rv.created_at)}</div>
+            </div>
+          </div>
+
+          ${rv.comment ? `<div class="r-text">"${rv.comment}"</div>` : '<div style="font-size:12px;color:var(--text-muted);margin-bottom:14px;font-style:italic">بدون تعليق</div>'}
+
+          <div class="r-actions">
+            <span class="badge ${isApproved?'bg':isPending?'by':'br'}">${isApproved?'✅ معتمد':isPending?'⏳ انتظار':'❌ مرفوض'}</span>
+            <span class="r-date">#${rv.id}</span>
+            ${!isApproved ? `<button class="btn-xs btn-approve" onclick="approveReview(${rv.id},1)">✅ اعتماد</button>` : ''}
+            ${!isRejected ? `<button class="btn-xs btn-reject" onclick="approveReview(${rv.id},-1)">❌ رفض</button>` : ''}
+            ${(isApproved||isRejected) ? `<button class="btn-xs btn-s" onclick="approveReview(${rv.id},0)">↩️ إلغاء</button>` : ''}
+          </div>
+        </div>`;
+    }).join('');
+  }
+
+  async function approveReview(id, approved) {
+    try {
+      const r = await http.post(`${ADMIN_API}?action=approve_review`, { id, approved });
+      if (r.data.success) {
+        toast(approved===1?'تم الاعتماد ✅':approved===-1?'تم الرفض':'تم الإلغاء', approved===1?'success':'info');
+        // Update in array
+        const idx = allReviews.findIndex(rv => rv.id == id);
+        if (idx > -1) allReviews[idx].approved = approved;
+        updateStats();
+        renderReviews();
+      } else toast(r.data.message,'error');
+    } catch(e) { toast('فشل التحديث','error'); }
+  }
+
+  async function doLogout() {
+    await http.get('admin/api/login.php?action=logout').catch(()=>{});
+    window.location.href = 'login.html';
+  }
+
+  document.addEventListener('DOMContentLoaded', async () => {
+    await checkAdmin();
+    loadReviews();
+  });
+</script>
+</body>
+</html>

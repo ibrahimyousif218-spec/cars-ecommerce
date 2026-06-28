@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>إدارة السيارات — لوحة التحكم</title>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&family=Bebas+Neue&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    :root{ --bg-primary:#080c10; --bg-secondary:#0f1419; --bg-card:#141b24; --bg-card2:#1a2332;
+           --border:#2a3a50; --accent:#e8b84b; --accent-glow:rgba(232,184,75,.15);
+           --text-primary:#e8edf5; --text-secondary:#8fa3bf; --text-muted:#4a6080;
+           --red:#e63946; --green:#2ec4b6; --blue:#4361ee; --sidebar-w:270px; --header-h:66px; }
+    body{background:var(--bg-primary);color:var(--text-primary);font-family:'Tajawal',sans-serif;direction:rtl;margin:0}
+    .layout{display:flex;min-height:100vh}
+    .sidebar{width:var(--sidebar-w);background:var(--bg-secondary);border-left:1px solid var(--border);position:fixed;top:0;right:0;height:100vh;display:flex;flex-direction:column;z-index:100}
+    .sidebar-logo{padding:22px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px}
+    .logo-ico{width:44px;height:44px;background:linear-gradient(135deg,var(--accent),#c99a30);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px}
+    .logo-t .m{font-family:'Bebas Neue';font-size:18px;color:var(--accent);letter-spacing:1px;display:block}
+    .logo-t .s{font-size:10px;color:var(--text-muted)}
+    .sidebar-nav{flex:1;padding:12px;overflow-y:auto}
+    .nav-sec{font-size:10px;font-weight:700;color:var(--text-muted);letter-spacing:2px;padding:12px 10px 6px}
+    .nav-item{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:10px;color:var(--text-secondary);font-size:13px;font-weight:500;transition:.2s;cursor:pointer;margin-bottom:2px;text-decoration:none}
+    .nav-item:hover{background:var(--accent-glow);color:var(--text-primary)}
+    .nav-item.active{background:linear-gradient(135deg,var(--accent-glow),rgba(232,184,75,.12));color:var(--accent);border-right:3px solid var(--accent)}
+    .nav-item .ic{font-size:16px;width:18px;text-align:center}
+    .nav-badge{margin-right:auto;background:var(--accent);color:#080c10;font-size:10px;font-weight:700;padding:2px 7px;border-radius:20px}
+    .sidebar-user{padding:14px 18px;border-top:1px solid var(--border);display:flex;align-items:center;gap:10px}
+    .u-ava{width:36px;height:36px;background:linear-gradient(135deg,var(--blue),var(--accent));border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700}
+    .u-info .name{font-size:12px;font-weight:600;color:var(--text-primary)}.u-info .role{font-size:10px;color:var(--accent)}
+    .logout-ico{width:30px;height:30px;border-radius:50%;background:rgba(230,57,70,.1);border:1px solid rgba(230,57,70,.2);color:var(--red);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:14px;margin-right:auto;transition:.2s}
+    .logout-ico:hover{background:var(--red);color:white}
+    .main{flex:1;margin-right:var(--sidebar-w);display:flex;flex-direction:column}
+    .header{height:var(--header-h);background:var(--bg-secondary);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 28px;gap:16px;position:sticky;top:0;z-index:50}
+    .header-title{font-size:20px;font-weight:700;flex:1}
+    .header-title span{color:var(--accent)}
+    .page{flex:1;padding:28px}
+    .card{background:var(--bg-card);border:1px solid var(--border);border-radius:14px;overflow:hidden}
+    .card-head{padding:16px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .card-title{font-size:15px;font-weight:700;display:flex;align-items:center;gap:8px}
+    table{width:100%;border-collapse:collapse}
+    th{padding:10px 14px;font-size:11px;font-weight:700;color:var(--text-muted);text-align:right;border-bottom:1px solid var(--border);background:var(--bg-card2)}
+    td{padding:12px 14px;font-size:13px;color:var(--text-primary);border-bottom:1px solid var(--border);vertical-align:middle}
+    tr:last-child td{border:none}
+    tr:hover td{background:rgba(232,184,75,.03)}
+    .badge{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:600}
+    .bg{background:rgba(46,196,182,.15);color:var(--green);border:1px solid rgba(46,196,182,.2)}
+    .by{background:rgba(232,184,75,.15);color:var(--accent);border:1px solid rgba(232,184,75,.2)}
+    .br{background:rgba(230,57,70,.15);color:var(--red);border:1px solid rgba(230,57,70,.2)}
+    .btn-xs{display:inline-flex;align-items:center;gap:4px;padding:5px 10px;border-radius:6px;font-family:'Tajawal';font-size:12px;font-weight:600;cursor:pointer;border:none;transition:.2s}
+    .btn-p{background:linear-gradient(135deg,var(--accent),#c99a30);color:#080c10}
+    .btn-s{background:var(--bg-card2);color:var(--text-primary);border:1px solid var(--border)}
+    .btn-s:hover{border-color:var(--accent);color:var(--accent)}
+    .btn-d{background:rgba(230,57,70,.1);color:var(--red);border:1px solid rgba(230,57,70,.2)}
+    .btn-d:hover{background:var(--red);color:white}
+    .search-bar{background:var(--bg-card2);border:1px solid var(--border);border-radius:8px;padding:8px 14px;color:var(--text-primary);font-family:Tajawal;font-size:13px;width:240px}
+    .search-bar:focus{outline:none;border-color:var(--accent)}
+    select.search-bar{cursor:pointer}
+    .filter-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+    .pagination{display:flex;gap:6px;justify-content:center;margin-top:16px}
+    .pg-btn{background:var(--bg-card2);border:1px solid var(--border);border-radius:6px;padding:5px 12px;color:var(--text-secondary);font-family:Tajawal;font-size:12px;cursor:pointer}
+    .pg-btn.active{background:var(--accent);color:#080c10;border-color:var(--accent)}
+    .pg-btn:disabled{opacity:0.4;cursor:not-allowed}
+    /* MODAL */
+    .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.7);display:none;align-items:center;justify-content:center;z-index:1000;padding:20px}
+    .modal{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;width:100%;max-width:620px;max-height:90vh;overflow-y:auto}
+    .modal-head{padding:18px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+    .modal-head h3{font-size:16px;font-weight:700;color:var(--text-primary)}
+    .modal-close{width:30px;height:30px;border-radius:50%;background:var(--bg-card2);border:none;color:var(--text-muted);cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center}
+    .modal-body{padding:20px}
+    .modal-footer{padding:16px 20px;border-top:1px solid var(--border);display:flex;gap:10px;justify-content:flex-end}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .fg{margin-bottom:14px}
+    .fg label{display:block;font-size:12px;color:var(--text-muted);margin-bottom:6px;font-weight:600}
+    .fg input,.fg select,.fg textarea{width:100%;background:var(--bg-card2);border:1px solid var(--border);border-radius:8px;padding:9px 12px;color:var(--text-primary);font-family:Tajawal;font-size:13px;box-sizing:border-box;transition:.2s}
+    .fg input:focus,.fg select:focus,.fg textarea:focus{outline:none;border-color:var(--accent)}
+    .car-thumb{width:50px;height:38px;border-radius:6px;object-fit:cover;background:var(--bg-card2)}
+    .spinner{width:30px;height:30px;border:3px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin .8s linear infinite;margin:30px auto}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .toast-container{position:fixed;top:20px;left:20px;z-index:9999;display:flex;flex-direction:column;gap:8px}
+    .toast{background:var(--bg-card);border:1px solid #344a63;border-radius:10px;padding:12px 16px;display:flex;align-items:center;gap:10px;min-width:260px;box-shadow:0 10px 30px rgba(0,0,0,.5);animation:tin .3s ease}
+    @keyframes tin{from{opacity:0;transform:translateX(-20px)}to{opacity:1;transform:translateX(0)}}
+    .toast.s{border-right:4px solid var(--green)}.toast.e{border-right:4px solid var(--red)}
+    .img-upload-box{border:2px dashed var(--border);border-radius:10px;padding:20px;text-align:center;cursor:pointer;transition:.2s}
+    .img-upload-box:hover{border-color:var(--accent)}
+    .img-preview{width:100%;height:160px;object-fit:cover;border-radius:8px;margin-top:10px}
+  </style>
+</head>
+<body>
+<div class="toast-container" id="toasts"></div>
+
+<div class="layout">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-ico">🚘</div>
+      <div class="logo-t"><span class="m">CAR STORE</span><span class="s">لوحة الإدارة</span></div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-sec">الرئيسية</div>
+      <a href="dashboard.html" class="nav-item"><span class="ic">📊</span>لوحة التحكم</a>
+      <a href="cars-manage.html" class="nav-item active"><span class="ic">🚗</span>إدارة السيارات</a>
+      <a href="orders-manage.html" class="nav-item"><span class="ic">📋</span>الطلبات</a>
+      <div class="nav-sec">المستخدمون</div>
+      <a href="customers-manage.html" class="nav-item"><span class="ic">👥</span>العملاء</a>
+      <a href="reviews-manage.html" class="nav-item"><span class="ic">⭐</span>التقييمات</a>
+      <div class="nav-sec">التقارير</div>
+      <a href="#" class="nav-item" onclick="exportCsv()"><span class="ic">📥</span>تصدير CSV</a>
+      <div class="nav-sec">الموقع</div>
+      <a href="../index.html" target="_blank" class="nav-item"><span class="ic">🌐</span>عرض الموقع</a>
+    </nav>
+    <div class="sidebar-user">
+      <div class="u-ava" id="adminAvatar">م</div>
+      <div class="u-info"><div class="name" id="adminName">المدير</div><div class="role">مدير النظام</div></div>
+      <div class="logout-ico" onclick="doLogout()" title="خروج">↗</div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="main">
+    <div class="header">
+      <div class="header-title">إدارة <span>السيارات</span></div>
+      <button class="btn-xs btn-p" onclick="openCarModal()">➕ إضافة سيارة</button>
+    </div>
+
+    <div class="page">
+      <div class="card">
+        <div class="card-head">
+          <span class="card-title">🚗 قائمة السيارات — <span id="totalCount" style="color:var(--text-muted);font-size:13px">جارٍ التحميل...</span></span>
+          <div class="filter-row">
+            <input type="text" class="search-bar" placeholder="🔍 بحث..." oninput="onSearch(this.value)" style="width:180px">
+            <select class="search-bar" onchange="onStatusFilter(this.value)" style="width:130px">
+              <option value="">كل الحالات</option>
+              <option value="متاح">متاح</option>
+              <option value="محجوز">محجوز</option>
+              <option value="مباع">مباع</option>
+            </select>
+            <select class="search-bar" onchange="onSort(this.value)" style="width:150px">
+              <option value="created_at:DESC">الأحدث</option>
+              <option value="price:ASC">السعر ↑</option>
+              <option value="price:DESC">السعر ↓</option>
+              <option value="year:DESC">السنة ↓</option>
+            </select>
+          </div>
+        </div>
+        <div id="tableWrap">
+          <div class="spinner"></div>
+        </div>
+        <div class="pagination" id="pagination" style="padding:16px"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CAR MODAL (Add/Edit) -->
+<div class="modal-overlay" id="carModal" style="display:flex;display:none">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="modalTitle">➕ إضافة سيارة</h3>
+      <button class="modal-close" onclick="closeCarModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="carId">
+      <div class="form-row">
+        <div class="fg"><label>الماركة *</label><input id="f_brand" type="text" placeholder="تويوتا، BMW..."></div>
+        <div class="fg"><label>الموديل *</label><input id="f_model" type="text" placeholder="كامري، X5..."></div>
+      </div>
+      <div class="form-row">
+        <div class="fg"><label>السنة *</label><input id="f_year" type="number" min="1990" max="2030" placeholder="2024"></div>
+        <div class="fg"><label>اللون</label><input id="f_color" type="text" placeholder="أبيض، أسود..."></div>
+      </div>
+      <div class="form-row">
+        <div class="fg"><label>السعر (ج.س) *</label><input id="f_price" type="number" min="0" placeholder="0"></div>
+        <div class="fg"><label>المسافة (كم)</label><input id="f_mileage" type="number" min="0" placeholder="0"></div>
+      </div>
+      <div class="form-row">
+        <div class="fg"><label>نوع الوقود</label>
+          <select id="f_fuel"><option>بنزين</option><option>ديزل</option><option>كهربائي</option><option>هجين</option></select>
+        </div>
+        <div class="fg"><label>ناقل الحركة</label>
+          <select id="f_trans"><option value="أوتوماتيك">أوتوماتيك</option><option value="يدوي">يدوي</option></select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="fg"><label>حجم المحرك</label><input id="f_engine" type="text" placeholder="2.5L، 3.0L..."></div>
+        <div class="fg"><label>رقم الهيكل (VIN)</label><input id="f_vin" type="text"></div>
+      </div>
+      <div class="form-row">
+        <div class="fg"><label>عدد الأبواب</label><input id="f_doors" type="number" min="2" max="6" value="4"></div>
+        <div class="fg"><label>عدد المقاعد</label><input id="f_seats" type="number" min="2" max="9" value="5"></div>
+      </div>
+      <div class="form-row">
+        <div class="fg"><label>الحالة</label>
+          <select id="f_status"><option value="متاح">متاح</option><option value="محجوز">محجوز</option><option value="مباع">مباع</option></select>
+        </div>
+        <div class="fg"><label>سيارة مميزة</label>
+          <select id="f_featured"><option value="0">لا</option><option value="1">نعم ⭐</option></select>
+        </div>
+      </div>
+      <div class="fg"><label>الوصف</label><textarea id="f_desc" rows="3" placeholder="وصف تفصيلي للسيارة..."></textarea></div>
+      <div class="fg">
+        <label>صورة السيارة</label>
+        <div class="img-upload-box" onclick="document.getElementById('imgInput').click()">
+          <div style="font-size:28px;margin-bottom:6px">📷</div>
+          <div style="font-size:12px;color:var(--text-muted)">انقر لرفع صورة (JPEG/PNG/WebP، بحد أقصى 5MB)</div>
+          <input type="file" id="imgInput" accept="image/*" style="display:none" onchange="previewImg(this)">
+        </div>
+        <img id="imgPreview" class="img-preview" style="display:none">
+        <input type="hidden" id="f_image">
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-xs btn-p" onclick="saveCar()" id="saveBtn">💾 حفظ</button>
+      <button class="btn-xs btn-s" onclick="closeCarModal()">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/axios@1.6.0/dist/axios.min.js"></script>
+<script>
+  const http = axios.create({ baseURL: '../', withCredentials: true });
+  const API = 'api/cars.php';
+  const ADMIN_API = 'admin/api/cars.php';
+
+  let state = { page:1, total:0, pages:1, limit:15, search:'', status:'', sort:'created_at', order:'DESC' };
+  let cars = [];
+
+  function toast(msg, type='info') {
+    const c = document.getElementById('toasts');
+    const el = document.createElement('div');
+    el.className = `toast ${type==='success'?'s':type==='error'?'e':''}`;
+    el.innerHTML = `<span>${type==='success'?'✅':type==='error'?'❌':'ℹ️'}</span><span>${msg}</span>`;
+    c.appendChild(el);
+    setTimeout(()=>{ el.style.opacity='0'; el.style.transition='.3s'; setTimeout(()=>el.remove(),300); }, 3500);
+  }
+
+  function fPrice(n) { return new Intl.NumberFormat('ar-SA').format(n||0) + ' ج.س'; }
+  function fNum(n)   { return new Intl.NumberFormat('ar-SA').format(n||0); }
+  function fDate(d)  { if(!d) return '—'; return new Date(d).toLocaleDateString('ar-SA',{year:'numeric',month:'short',day:'numeric'}); }
+
+  async function checkAdmin() {
+    try {
+      const r = await http.get('admin/api/login.php?action=check');
+      if (!r.data.authenticated) { window.location.href='login.html'; return; }
+      document.getElementById('adminName').textContent = r.data.admin?.username || 'مدير';
+      document.getElementById('adminAvatar').textContent = (r.data.admin?.username||'م')[0].toUpperCase();
+    } catch(e) { window.location.href='login.html'; }
+  }
+
+  async function loadCars() {
+    document.getElementById('tableWrap').innerHTML = '<div class="spinner"></div>';
+    try {
+      const r = await http.get(ADMIN_API, { params: {
+        action:'list', page:state.page, limit:state.limit,
+        search:state.search, status:state.status, sort:state.sort, order:state.order
+      }});
+      if (r.data.success) {
+        cars = r.data.data || [];
+        state.total = r.data.total;
+        state.pages = r.data.pages;
+        renderTable();
+        renderPagination();
+        document.getElementById('totalCount').textContent = `${fNum(state.total)} سيارة`;
+      }
+    } catch(e) { toast('فشل تحميل البيانات', 'error'); }
+  }
+
+  function renderTable() {
+    if (!cars.length) {
+      document.getElementById('tableWrap').innerHTML = `<div style="text-align:center;padding:40px;color:var(--text-muted)"><div style="font-size:40px;margin-bottom:10px">🚗</div>لا توجد سيارات</div>`;
+      return;
+    }
+    document.getElementById('tableWrap').innerHTML = `
+      <table>
+        <thead><tr>
+          <th>الصورة</th><th>الماركة والموديل</th><th>السنة</th><th>السعر</th>
+          <th>المسافة</th><th>الوقود</th><th>الحالة</th><th>مميزة</th><th>الإجراءات</th>
+        </tr></thead>
+        <tbody>
+          ${cars.map(c => `
+            <tr>
+              <td>${c.image_url ? `<img src="../${c.image_url}" class="car-thumb" alt="${c.brand}">` : '<span style="font-size:22px">🚗</span>'}</td>
+              <td><div style="font-weight:600">${c.brand} ${c.model}</div><div style="font-size:11px;color:var(--text-muted)">${c.color||'—'}</div></td>
+              <td>${c.year}</td>
+              <td style="font-weight:700;color:var(--accent)">${fPrice(c.price)}</td>
+              <td>${fNum(c.mileage)} كم</td>
+              <td>${c.fuel_type}</td>
+              <td>${c.status==='متاح'?'<span class="badge bg">متاح</span>':c.status==='محجوز'?'<span class="badge by">محجوز</span>':'<span class="badge br">مباع</span>'}</td>
+              <td>${c.is_featured?'⭐':'—'}</td>
+              <td style="white-space:nowrap">
+                <button class="btn-xs btn-s" onclick="editCar(${c.id})" style="margin-left:4px">✏️ تعديل</button>
+                <button class="btn-xs btn-d" onclick="deleteCar(${c.id},'${c.brand} ${c.model}')">🗑️ حذف</button>
+              </td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>`;
+  }
+
+  function renderPagination() {
+    const el = document.getElementById('pagination');
+    if (state.pages <= 1) { el.innerHTML=''; return; }
+    let btns = `<button class="pg-btn" onclick="goPage(${state.page-1})" ${state.page<=1?'disabled':''}>›</button>`;
+    for (let i=1;i<=state.pages;i++) btns += `<button class="pg-btn ${i===state.page?'active':''}" onclick="goPage(${i})">${i}</button>`;
+    btns += `<button class="pg-btn" onclick="goPage(${state.page+1})" ${state.page>=state.pages?'disabled':''}>‹</button>`;
+    el.innerHTML = btns;
+  }
+  function goPage(p) { if(p<1||p>state.pages) return; state.page=p; loadCars(); }
+
+  let searchTimer;
+  function onSearch(v) { clearTimeout(searchTimer); searchTimer=setTimeout(()=>{ state.search=v; state.page=1; loadCars(); },400); }
+  function onStatusFilter(v) { state.status=v; state.page=1; loadCars(); }
+  function onSort(v) { const [s,o]=v.split(':'); state.sort=s; state.order=o||'DESC'; state.page=1; loadCars(); }
+
+  // MODAL
+  function openCarModal(id) {
+    clearForm();
+    document.getElementById('modalTitle').textContent = '➕ إضافة سيارة جديدة';
+    document.getElementById('carModal').style.display = 'flex';
+  }
+
+  async function editCar(id) {
+    clearForm();
+    document.getElementById('modalTitle').textContent = '✏️ تعديل السيارة';
+    document.getElementById('carModal').style.display = 'flex';
+    try {
+      const r = await http.get(ADMIN_API, { params: { action:'get', id } });
+      if (r.data.success) fillForm(r.data.data);
+    } catch(e) { toast('فشل تحميل البيانات', 'error'); }
+  }
+
+  function fillForm(c) {
+    document.getElementById('carId').value = c.id;
+    document.getElementById('f_brand').value = c.brand||'';
+    document.getElementById('f_model').value = c.model||'';
+    document.getElementById('f_year').value = c.year||'';
+    document.getElementById('f_color').value = c.color||'';
+    document.getElementById('f_price').value = c.price||'';
+    document.getElementById('f_mileage').value = c.mileage||'';
+    document.getElementById('f_fuel').value = c.fuel_type||'بنزين';
+    document.getElementById('f_trans').value = c.transmission||'أوتوماتيك';
+    document.getElementById('f_engine').value = c.engine_size||'';
+    document.getElementById('f_vin').value = c.vin||'';
+    document.getElementById('f_doors').value = c.doors||4;
+    document.getElementById('f_seats').value = c.seats||5;
+    document.getElementById('f_status').value = c.status||'متاح';
+    document.getElementById('f_featured').value = c.is_featured||0;
+    document.getElementById('f_desc').value = c.description||'';
+    if (c.image_url) {
+      const prev = document.getElementById('imgPreview');
+      prev.src = '../' + c.image_url;
+      prev.style.display = 'block';
+    }
+  }
+
+  function clearForm() {
+    ['carId','f_brand','f_model','f_year','f_color','f_price','f_mileage','f_engine','f_vin','f_desc','f_image'].forEach(id => {
+      const el = document.getElementById(id); if (el) el.value='';
+    });
+    document.getElementById('f_fuel').value='بنزين';
+    document.getElementById('f_trans').value='أوتوماتيك';
+    document.getElementById('f_doors').value=4;
+    document.getElementById('f_seats').value=5;
+    document.getElementById('f_status').value='متاح';
+    document.getElementById('f_featured').value=0;
+    document.getElementById('imgPreview').style.display='none';
+    document.getElementById('imgInput').value='';
+  }
+
+  function closeCarModal() { document.getElementById('carModal').style.display='none'; }
+
+  async function previewImg(input) {
+    const file = input.files[0];
+    if (!file) return;
+    // Upload
+    const fd = new FormData();
+    fd.append('image', file);
+    try {
+      const r = await http.post(`${ADMIN_API}?action=upload_image`, fd, { headers: {'Content-Type':'multipart/form-data'} });
+      if (r.data.success) {
+        document.getElementById('f_image').value = r.data.path;
+        const prev = document.getElementById('imgPreview');
+        prev.src = '../' + r.data.path;
+        prev.style.display = 'block';
+        toast('تم رفع الصورة ✅', 'success');
+      } else { toast(r.data.message||'فشل الرفع', 'error'); }
+    } catch(e) { toast('فشل رفع الصورة', 'error'); }
+  }
+
+  async function saveCar() {
+    const id = document.getElementById('carId').value;
+    const data = {
+      id: id||undefined,
+      brand: document.getElementById('f_brand').value.trim(),
+      model: document.getElementById('f_model').value.trim(),
+      year: document.getElementById('f_year').value,
+      color: document.getElementById('f_color').value.trim(),
+      price: document.getElementById('f_price').value,
+      mileage: document.getElementById('f_mileage').value||0,
+      fuel_type: document.getElementById('f_fuel').value,
+      transmission: document.getElementById('f_trans').value,
+      engine_size: document.getElementById('f_engine').value.trim(),
+      vin: document.getElementById('f_vin').value.trim(),
+      doors: document.getElementById('f_doors').value,
+      seats: document.getElementById('f_seats').value,
+      status: document.getElementById('f_status').value,
+      is_featured: document.getElementById('f_featured').value,
+      description: document.getElementById('f_desc').value.trim(),
+      image: document.getElementById('f_image').value||undefined,
+    };
+    if (!data.brand||!data.model||!data.year||!data.price) { toast('الحقول المطلوبة: الماركة، الموديل، السنة، السعر', 'error'); return; }
+    const btn = document.getElementById('saveBtn');
+    btn.disabled = true; btn.textContent = '...';
+    try {
+      const action = id ? 'update' : 'create';
+      const r = await http.post(`${ADMIN_API}?action=${action}`, data);
+      if (r.data.success) {
+        toast(r.data.message || 'تم الحفظ ✅', 'success');
+        closeCarModal();
+        loadCars();
+      } else { toast(r.data.message, 'error'); }
+    } catch(e) { toast('فشل الحفظ', 'error'); }
+    finally { btn.disabled=false; btn.textContent='💾 حفظ'; }
+  }
+
+  async function deleteCar(id, name) {
+    if (!confirm(`هل تريد حذف: ${name}؟`)) return;
+    try {
+      const r = await http.post(`${ADMIN_API}?action=delete`, { id });
+      if (r.data.success) { toast('تم الحذف ✅', 'success'); loadCars(); }
+      else toast(r.data.message, 'error');
+    } catch(e) { toast('فشل الحذف', 'error'); }
+  }
+
+  function exportCsv() { window.open('../' + ADMIN_API + '?action=export_csv'); }
+
+  async function doLogout() {
+    await http.get('admin/api/login.php?action=logout').catch(()=>{});
+    window.location.href = 'login.html';
+  }
+
+  window.addEventListener('click', e => {
+    if (e.target.id === 'carModal') closeCarModal();
+  });
+
+  document.addEventListener('DOMContentLoaded', async () => {
+    await checkAdmin();
+    loadCars();
+  });
+</script>
+</body>
+</html>

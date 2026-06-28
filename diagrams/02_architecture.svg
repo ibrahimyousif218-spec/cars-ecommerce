@@ -1,0 +1,191 @@
+<svg width="1200" height="660" viewBox="0 0 1200 660" xmlns="http://www.w3.org/2000/svg" font-family="Arial,sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M2 2L10 6L2 10" fill="none" stroke="#555" stroke-width="2" stroke-linecap="round"/>
+    </marker>
+    <filter id="sh"><feDropShadow dx="2" dy="3" stdDeviation="3" flood-color="#00000018"/></filter>
+  </defs>
+  <rect width="1200" height="660" fill="#f0f4f8" rx="12"/>
+  <rect x="0" y="0" width="1200" height="54" rx="12" fill="#2c3e50"/>
+  <rect x="0" y="38" width="1200" height="16" fill="#2c3e50"/>
+  <text x="600" y="34" text-anchor="middle" font-size="20" font-weight="bold" fill="white">معمارية النظام — System Architecture (3-Tier) — E-Commerce + Admin</text>
+
+  <!-- LAYER 1: CLIENT -->
+  <rect x="20" y="72" width="1160" height="160" rx="12" fill="#dbeafe" stroke="#1565c0" stroke-width="2.5" filter="url(#sh)"/>
+  <text x="42" y="96" font-size="15" font-weight="bold" fill="#1565c0">🖥️  طبقة العميل — Client Layer (Browser)</text>
+  <text x="42" y="114" font-size="12" fill="#555">HTML5 + CSS3 + JavaScript ES6+ | Axios HTTP Client (CDN) | Arabic RTL Support</text>
+  <!-- Client boxes -->
+  <rect x="38" y="122" width="140" height="94" rx="10" fill="white" stroke="#1565c0" stroke-width="2" filter="url(#sh)"/>
+  <text x="108" y="144" text-anchor="middle" font-size="13" font-weight="bold" fill="#1565c0">index.html</text>
+  <text x="108" y="162" text-anchor="middle" font-size="11" fill="#555">الرئيسية</text>
+  <text x="108" y="178" text-anchor="middle" font-size="10" fill="#888">Hero + Featured</text>
+  <text x="108" y="194" text-anchor="middle" font-size="10" fill="#888">+ Stats + Brands</text>
+  <text x="108" y="210" text-anchor="middle" font-size="10" fill="#888">+ Why Us + Footer</text>
+
+  <rect x="196" y="122" width="140" height="94" rx="10" fill="white" stroke="#1565c0" stroke-width="2" filter="url(#sh)"/>
+  <text x="266" y="144" text-anchor="middle" font-size="13" font-weight="bold" fill="#1565c0">cars.html</text>
+  <text x="266" y="162" text-anchor="middle" font-size="11" fill="#555">قائمة السيارات</text>
+  <text x="266" y="178" text-anchor="middle" font-size="10" fill="#888">Filter + Search</text>
+  <text x="266" y="194" text-anchor="middle" font-size="10" fill="#888">Cards Grid</text>
+  <text x="266" y="210" text-anchor="middle" font-size="10" fill="#888">Pagination</text>
+
+  <rect x="354" y="122" width="140" height="94" rx="10" fill="white" stroke="#1565c0" stroke-width="2" filter="url(#sh)"/>
+  <text x="424" y="144" text-anchor="middle" font-size="13" font-weight="bold" fill="#1565c0">car-detail.html</text>
+  <text x="424" y="162" text-anchor="middle" font-size="11" fill="#555">تفاصيل السيارة</text>
+  <text x="424" y="178" text-anchor="middle" font-size="10" fill="#888">Specs + Reviews</text>
+  <text x="424" y="194" text-anchor="middle" font-size="10" fill="#888">Order Modal</text>
+  <text x="424" y="210" text-anchor="middle" font-size="10" fill="#888">Wishlist + Cart</text>
+
+  <rect x="512" y="122" width="130" height="94" rx="10" fill="white" stroke="#1565c0" stroke-width="2" filter="url(#sh)"/>
+  <text x="577" y="144" text-anchor="middle" font-size="13" font-weight="bold" fill="#1565c0">profile.html</text>
+  <text x="577" y="162" text-anchor="middle" font-size="11" fill="#555">الملف الشخصي</text>
+  <text x="577" y="178" text-anchor="middle" font-size="10" fill="#888">My Orders</text>
+  <text x="577" y="194" text-anchor="middle" font-size="10" fill="#888">Cart + Wishlist</text>
+  <text x="577" y="210" text-anchor="middle" font-size="10" fill="#888">Update Profile</text>
+
+  <rect x="660" y="122" width="130" height="94" rx="10" fill="#ede7f6" stroke="#6a1b9a" stroke-width="2" filter="url(#sh)"/>
+  <text x="725" y="140" text-anchor="middle" font-size="13" font-weight="bold" fill="#6a1b9a">admin/</text>
+  <text x="725" y="158" text-anchor="middle" font-size="13" font-weight="bold" fill="#6a1b9a">dashboard.html</text>
+  <text x="725" y="176" text-anchor="middle" font-size="11" fill="#555">لوحة الإدارة</text>
+  <text x="725" y="192" text-anchor="middle" font-size="10" fill="#888">Stats + Charts</text>
+  <text x="725" y="210" text-anchor="middle" font-size="10" fill="#888">Recent Orders</text>
+
+  <rect x="808" y="122" width="130" height="94" rx="10" fill="#ede7f6" stroke="#6a1b9a" stroke-width="2" filter="url(#sh)"/>
+  <text x="873" y="144" text-anchor="middle" font-size="13" font-weight="bold" fill="#6a1b9a">admin/</text>
+  <text x="873" y="162" text-anchor="middle" font-size="13" font-weight="bold" fill="#6a1b9a">cars-manage</text>
+  <text x="873" y="178" text-anchor="middle" font-size="11" fill="#555">إدارة السيارات</text>
+  <text x="873" y="196" text-anchor="middle" font-size="10" fill="#888">CRUD + Upload</text>
+  <text x="873" y="212" text-anchor="middle" font-size="10" fill="#888">Export CSV</text>
+
+  <rect x="956" y="122" width="204" height="94" rx="10" fill="#fff3e0" stroke="#f57f17" stroke-width="2" filter="url(#sh)"/>
+  <text x="1058" y="140" text-anchor="middle" font-size="13" font-weight="bold" fill="#e65100">Axios Library</text>
+  <text x="1058" y="158" text-anchor="middle" font-size="12" fill="#555">HTTP Client CDN v1.6.0</text>
+  <text x="1058" y="176" text-anchor="middle" font-size="11" fill="#888">GET / POST / multipart</text>
+  <text x="1058" y="194" text-anchor="middle" font-size="11" fill="#888">JSON + withCredentials</text>
+  <text x="1058" y="212" text-anchor="middle" font-size="11" fill="#888">Promise-based async</text>
+
+  <!-- ARROWS L1→L2 -->
+  <line x1="350" y1="232" x2="350" y2="272" stroke="#555" stroke-width="2.2" marker-end="url(#arr)"/>
+  <text x="205" y="256" font-size="12" fill="#555">HTTP POST/GET + JSON</text>
+  <line x1="350" y1="272" x2="350" y2="232" stroke="#555" stroke-width="2.2" marker-end="url(#arr)"/>
+  <text x="395" y="256" font-size="12" fill="#555">JSON Response</text>
+  <line x1="850" y1="232" x2="850" y2="272" stroke="#6a1b9a" stroke-width="2.2" marker-end="url(#arr)"/>
+  <line x1="850" y1="272" x2="850" y2="232" stroke="#6a1b9a" stroke-width="2.2" marker-end="url(#arr)"/>
+
+  <!-- LAYER 2: BACKEND -->
+  <rect x="20" y="272" width="1160" height="180" rx="12" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2.5" filter="url(#sh)"/>
+  <text x="42" y="296" font-size="15" font-weight="bold" fill="#2e7d32">⚙️  طبقة الخادم — Backend Layer (PHP 7.4+ Pure)</text>
+  <text x="42" y="314" font-size="12" fill="#555">Pure PHP — No Frameworks | Sessions + Authentication | Business Logic | File Handling</text>
+
+  <rect x="38" y="322" width="170" height="118" rx="10" fill="white" stroke="#2e7d32" stroke-width="2" filter="url(#sh)"/>
+  <text x="123" y="342" text-anchor="middle" font-size="12" font-weight="bold" fill="#2e7d32">config/db.php</text>
+  <text x="123" y="360" text-anchor="middle" font-size="11" fill="#555">Database Class</text>
+  <text x="123" y="376" text-anchor="middle" font-size="10" fill="#888">Singleton Pattern</text>
+  <text x="123" y="392" text-anchor="middle" font-size="10" fill="#888">MySQLi + escape()</text>
+  <text x="123" y="408" text-anchor="middle" font-size="10" fill="#888">jsonRes()</text>
+  <text x="123" y="424" text-anchor="middle" font-size="10" fill="#888">getSetting()</text>
+
+  <rect x="226" y="322" width="170" height="118" rx="10" fill="white" stroke="#2e7d32" stroke-width="2" filter="url(#sh)"/>
+  <text x="311" y="342" text-anchor="middle" font-size="12" font-weight="bold" fill="#2e7d32">config/auth.php</text>
+  <text x="311" y="360" text-anchor="middle" font-size="11" fill="#555">Auth Middleware</text>
+  <text x="311" y="376" text-anchor="middle" font-size="10" fill="#888">customerLoggedIn()</text>
+  <text x="311" y="392" text-anchor="middle" font-size="10" fill="#888">requireCustomer()</text>
+  <text x="311" y="408" text-anchor="middle" font-size="10" fill="#888">requireAdmin()</text>
+  <text x="311" y="424" text-anchor="middle" font-size="10" fill="#888">generateOrderNumber()</text>
+
+  <rect x="414" y="322" width="170" height="118" rx="10" fill="white" stroke="#2e7d32" stroke-width="2" filter="url(#sh)"/>
+  <text x="499" y="342" text-anchor="middle" font-size="12" font-weight="bold" fill="#2e7d32">api/cars.php</text>
+  <text x="499" y="360" text-anchor="middle" font-size="11" fill="#555">Public Cars API</text>
+  <text x="499" y="376" text-anchor="middle" font-size="10" fill="#888">list|get|featured</text>
+  <text x="499" y="392" text-anchor="middle" font-size="10" fill="#888">search|stats|brands</text>
+  <text x="499" y="408" text-anchor="middle" font-size="10" fill="#888">settings|increment_view</text>
+  <text x="499" y="424" text-anchor="middle" font-size="10" fill="#888">No auth required</text>
+
+  <rect x="602" y="322" width="170" height="118" rx="10" fill="white" stroke="#2e7d32" stroke-width="2" filter="url(#sh)"/>
+  <text x="687" y="342" text-anchor="middle" font-size="12" font-weight="bold" fill="#2e7d32">api/auth.php</text>
+  <text x="687" y="360" text-anchor="middle" font-size="11" fill="#555">Customer Auth</text>
+  <text x="687" y="376" text-anchor="middle" font-size="10" fill="#888">register|login|logout</text>
+  <text x="687" y="392" text-anchor="middle" font-size="10" fill="#888">check|profile|update</text>
+  <text x="687" y="408" text-anchor="middle" font-size="10" fill="#888">bcrypt password</text>
+  <text x="687" y="424" text-anchor="middle" font-size="10" fill="#888">$_SESSION management</text>
+
+  <rect x="790" y="322" width="170" height="118" rx="10" fill="white" stroke="#2e7d32" stroke-width="2" filter="url(#sh)"/>
+  <text x="875" y="342" text-anchor="middle" font-size="12" font-weight="bold" fill="#2e7d32">api/orders.php</text>
+  <text x="875" y="360" text-anchor="middle" font-size="11" fill="#555">Orders + Cart</text>
+  <text x="875" y="376" text-anchor="middle" font-size="10" fill="#888">place|my_orders</text>
+  <text x="875" y="392" text-anchor="middle" font-size="10" fill="#888">cart|wishlist</text>
+  <text x="875" y="408" text-anchor="middle" font-size="10" fill="#888">add_review</text>
+  <text x="875" y="424" text-anchor="middle" font-size="10" fill="#888">Requires customer auth</text>
+
+  <rect x="978" y="322" width="182" height="118" rx="10" fill="#ede7f6" stroke="#6a1b9a" stroke-width="2" filter="url(#sh)"/>
+  <text x="1069" y="342" text-anchor="middle" font-size="12" font-weight="bold" fill="#6a1b9a">admin/api/cars.php</text>
+  <text x="1069" y="360" text-anchor="middle" font-size="11" fill="#555">Admin CRUD API</text>
+  <text x="1069" y="376" text-anchor="middle" font-size="10" fill="#888">list|get|create|update</text>
+  <text x="1069" y="392" text-anchor="middle" font-size="10" fill="#888">delete|upload_image</text>
+  <text x="1069" y="408" text-anchor="middle" font-size="10" fill="#888">orders|customers|reviews</text>
+  <text x="1069" y="424" text-anchor="middle" font-size="10" fill="#888">export_csv | requireAdmin</text>
+
+  <!-- ARROWS L2→L3 -->
+  <line x1="400" y1="452" x2="400" y2="490" stroke="#555" stroke-width="2.2" marker-end="url(#arr)"/>
+  <text x="230" y="474" font-size="12" fill="#555">SQL Queries (MySQLi)</text>
+  <line x1="400" y1="490" x2="400" y2="452" stroke="#555" stroke-width="2.2" marker-end="url(#arr)"/>
+  <text x="415" y="474" font-size="12" fill="#555">Result Sets</text>
+  <line x1="900" y1="452" x2="900" y2="490" stroke="#6a1b9a" stroke-width="2.2" marker-end="url(#arr)"/>
+  <line x1="900" y1="490" x2="900" y2="452" stroke="#6a1b9a" stroke-width="2.2" marker-end="url(#arr)"/>
+
+  <!-- LAYER 3: DATABASE -->
+  <rect x="20" y="490" width="1160" height="158" rx="12" fill="#fff9e6" stroke="#e65100" stroke-width="2.5" filter="url(#sh)"/>
+  <text x="42" y="514" font-size="15" font-weight="bold" fill="#e65100">🗄️  طبقة البيانات — Database Layer</text>
+  <text x="42" y="532" font-size="12" fill="#555">MySQL / MariaDB | Charset: utf8mb4 | Engine: InnoDB | FOREIGN KEY Constraints</text>
+
+  <rect x="38" y="540" width="155" height="92" rx="10" fill="white" stroke="#e65100" stroke-width="2" filter="url(#sh)"/>
+  <text x="115" y="560" text-anchor="middle" font-size="13" font-weight="bold" fill="#e65100">admins</text>
+  <text x="115" y="578" text-anchor="middle" font-size="11" fill="#555">id|username|email</text>
+  <text x="115" y="594" text-anchor="middle" font-size="10" fill="#888">password(bcrypt)</text>
+  <text x="115" y="610" text-anchor="middle" font-size="10" fill="#888">full_name|avatar</text>
+  <text x="115" y="624" text-anchor="middle" font-size="10" fill="#888">last_login</text>
+
+  <rect x="204" y="540" width="155" height="92" rx="10" fill="white" stroke="#e65100" stroke-width="2" filter="url(#sh)"/>
+  <text x="281" y="560" text-anchor="middle" font-size="13" font-weight="bold" fill="#e65100">cars</text>
+  <text x="281" y="578" text-anchor="middle" font-size="11" fill="#555">id|brand|model|year</text>
+  <text x="281" y="594" text-anchor="middle" font-size="10" fill="#888">price|status|image</text>
+  <text x="281" y="610" text-anchor="middle" font-size="10" fill="#888">vin(UK)|is_featured</text>
+  <text x="281" y="624" text-anchor="middle" font-size="10" fill="#888">engine_size|doors</text>
+
+  <rect x="370" y="540" width="145" height="92" rx="10" fill="white" stroke="#e65100" stroke-width="2" filter="url(#sh)"/>
+  <text x="442" y="560" text-anchor="middle" font-size="13" font-weight="bold" fill="#e65100">customers</text>
+  <text x="442" y="578" text-anchor="middle" font-size="11" fill="#555">id|full_name|email</text>
+  <text x="442" y="594" text-anchor="middle" font-size="10" fill="#888">password(bcrypt)</text>
+  <text x="442" y="610" text-anchor="middle" font-size="10" fill="#888">phone|city|status</text>
+  <text x="442" y="624" text-anchor="middle" font-size="10" fill="#888">is_verified</text>
+
+  <rect x="526" y="540" width="145" height="92" rx="10" fill="white" stroke="#e65100" stroke-width="2" filter="url(#sh)"/>
+  <text x="598" y="560" text-anchor="middle" font-size="13" font-weight="bold" fill="#e65100">orders</text>
+  <text x="598" y="578" text-anchor="middle" font-size="11" fill="#555">id|order_number(UK)</text>
+  <text x="598" y="594" text-anchor="middle" font-size="10" fill="#888">customer_id(FK)</text>
+  <text x="598" y="610" text-anchor="middle" font-size="10" fill="#888">car_id(FK)|status</text>
+  <text x="598" y="624" text-anchor="middle" font-size="10" fill="#888">total_price|deposit</text>
+
+  <rect x="682" y="540" width="145" height="92" rx="10" fill="white" stroke="#e65100" stroke-width="2" filter="url(#sh)"/>
+  <text x="754" y="560" text-anchor="middle" font-size="13" font-weight="bold" fill="#e65100">cart / wishlist</text>
+  <text x="754" y="578" text-anchor="middle" font-size="11" fill="#555">id|customer_id(FK)</text>
+  <text x="754" y="594" text-anchor="middle" font-size="10" fill="#888">car_id(FK)</text>
+  <text x="754" y="610" text-anchor="middle" font-size="10" fill="#888">added_at</text>
+  <text x="754" y="624" text-anchor="middle" font-size="10" fill="#888">UK(customer,car)</text>
+
+  <rect x="838" y="540" width="145" height="92" rx="10" fill="white" stroke="#e65100" stroke-width="2" filter="url(#sh)"/>
+  <text x="910" y="560" text-anchor="middle" font-size="13" font-weight="bold" fill="#e65100">reviews</text>
+  <text x="910" y="578" text-anchor="middle" font-size="11" fill="#555">id|car_id(FK)</text>
+  <text x="910" y="594" text-anchor="middle" font-size="10" fill="#888">customer_id(FK)</text>
+  <text x="910" y="610" text-anchor="middle" font-size="10" fill="#888">rating(1-5)</text>
+  <text x="910" y="624" text-anchor="middle" font-size="10" fill="#888">is_approved</text>
+
+  <rect x="994" y="540" width="175" height="92" rx="10" fill="#fce4ec" stroke="#c62828" stroke-width="2" filter="url(#sh)"/>
+  <text x="1081" y="560" text-anchor="middle" font-size="13" font-weight="bold" fill="#c62828">uploads/ + log</text>
+  <text x="1081" y="578" text-anchor="middle" font-size="11" fill="#555">cars/ (صور السيارات)</text>
+  <text x="1081" y="594" text-anchor="middle" font-size="10" fill="#888">avatars/ (صور المستخدمين)</text>
+  <text x="1081" y="610" text-anchor="middle" font-size="10" fill="#888">activity_log (DB)</text>
+  <text x="1081" y="624" text-anchor="middle" font-size="10" fill="#888">site_settings (DB)</text>
+
+  <text x="600" y="652" text-anchor="middle" font-size="11" fill="#888">جميع API endpoints تتحقق من الجلسة | bcrypt للتشفير | MySQLi escape_string للحماية من SQL Injection</text>
+</svg>

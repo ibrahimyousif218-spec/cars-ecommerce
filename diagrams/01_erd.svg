@@ -1,0 +1,297 @@
+<svg width="1200" height="700" viewBox="0 0 1200 700" xmlns="http://www.w3.org/2000/svg" font-family="Arial,sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M2 2L10 6L2 10" fill="none" stroke="#c0392b" stroke-width="2" stroke-linecap="round"/>
+    </marker>
+    <filter id="sh"><feDropShadow dx="2" dy="3" stdDeviation="3" flood-color="#00000022"/></filter>
+  </defs>
+  <rect width="1200" height="700" fill="#f8f9fa" rx="12"/>
+  <!-- Title -->
+  <rect x="0" y="0" width="1200" height="54" rx="12" fill="#c0392b"/>
+  <rect x="0" y="38" width="1200" height="16" fill="#c0392b"/>
+  <text x="600" y="34" text-anchor="middle" font-size="20" font-weight="bold" fill="white">مخطط علاقات قاعدة البيانات (ERD) — نظام إدارة السيارات + التجارة الإلكترونية</text>
+
+  <!-- TABLE: admins -->
+  <rect x="20" y="72" width="195" height="310" rx="10" fill="white" stroke="#1565c0" stroke-width="2" filter="url(#sh)"/>
+  <rect x="20" y="72" width="195" height="40" rx="10" fill="#1565c0"/>
+  <rect x="20" y="98" width="195" height="14" fill="#1565c0"/>
+  <text x="117" y="97" text-anchor="middle" font-size="15" font-weight="bold" fill="white">admins</text>
+  <g font-size="11" fill="#222">
+    <rect x="30" y="120" width="26" height="14" rx="3" fill="#1565c0"/>
+    <text x="43" y="131" text-anchor="middle" font-size="8" fill="white" font-weight="bold">PK</text>
+    <text x="65" y="131" font-weight="bold" fill="#1565c0">id INT</text>
+    <line x1="20" y1="140" x2="215" y2="140" stroke="#e3eaf5"/>
+    <rect x="30" y="148" width="26" height="14" rx="3" fill="#2e7d32"/>
+    <text x="43" y="159" text-anchor="middle" font-size="8" fill="white" font-weight="bold">UK</text>
+    <text x="65" y="159">username VARCHAR(50)</text>
+    <line x1="20" y1="168" x2="215" y2="168" stroke="#e3eaf5"/>
+    <rect x="30" y="176" width="26" height="14" rx="3" fill="#2e7d32"/>
+    <text x="43" y="187" text-anchor="middle" font-size="8" fill="white" font-weight="bold">UK</text>
+    <text x="65" y="187">email VARCHAR(100)</text>
+    <line x1="20" y1="196" x2="215" y2="196" stroke="#e3eaf5"/>
+    <text x="65" y="214">password VARCHAR(255)</text>
+    <line x1="20" y1="222" x2="215" y2="222" stroke="#e3eaf5"/>
+    <text x="65" y="240">full_name VARCHAR(100)</text>
+    <line x1="20" y1="248" x2="215" y2="248" stroke="#e3eaf5"/>
+    <text x="65" y="266">avatar VARCHAR(255)</text>
+    <line x1="20" y1="274" x2="215" y2="274" stroke="#e3eaf5"/>
+    <text x="65" y="292">created_at TIMESTAMP</text>
+    <line x1="20" y1="300" x2="215" y2="300" stroke="#e3eaf5"/>
+    <text x="65" y="318">last_login TIMESTAMP</text>
+  </g>
+  <rect x="30" y="334" width="175" height="40" rx="5" fill="#e3f2fd"/>
+  <text x="117" y="350" text-anchor="middle" font-size="10" fill="#1565c0" font-weight="bold">PK(id) | UK(username,email)</text>
+  <text x="117" y="365" text-anchor="middle" font-size="10" fill="#555">IDX(email,created_at)</text>
+
+  <!-- TABLE: cars -->
+  <rect x="235" y="72" width="205" height="500" rx="10" fill="white" stroke="#2e7d32" stroke-width="2" filter="url(#sh)"/>
+  <rect x="235" y="72" width="205" height="40" rx="10" fill="#2e7d32"/>
+  <rect x="235" y="98" width="205" height="14" fill="#2e7d32"/>
+  <text x="337" y="97" text-anchor="middle" font-size="15" font-weight="bold" fill="white">cars</text>
+  <g font-size="11" fill="#222">
+    <rect x="245" y="120" width="26" height="14" rx="3" fill="#2e7d32"/>
+    <text x="258" y="131" text-anchor="middle" font-size="8" fill="white" font-weight="bold">PK</text>
+    <text x="280" y="131" font-weight="bold" fill="#2e7d32">id INT</text>
+    <line x1="235" y1="140" x2="440" y2="140" stroke="#e8f5e9"/>
+    <text x="280" y="158">brand VARCHAR(100)</text><line x1="235" y1="166" x2="440" y2="166" stroke="#e8f5e9"/>
+    <text x="280" y="184">model VARCHAR(100)</text><line x1="235" y1="192" x2="440" y2="192" stroke="#e8f5e9"/>
+    <text x="280" y="210">year INT</text><line x1="235" y1="218" x2="440" y2="218" stroke="#e8f5e9"/>
+    <text x="280" y="236">color VARCHAR(50)</text><line x1="235" y1="244" x2="440" y2="244" stroke="#e8f5e9"/>
+    <text x="280" y="262">price DECIMAL(12,2)</text><line x1="235" y1="270" x2="440" y2="270" stroke="#e8f5e9"/>
+    <text x="280" y="288">mileage INT</text><line x1="235" y1="296" x2="440" y2="296" stroke="#e8f5e9"/>
+    <text x="280" y="314">fuel_type ENUM</text><line x1="235" y1="322" x2="440" y2="322" stroke="#e8f5e9"/>
+    <text x="280" y="340">transmission ENUM</text><line x1="235" y1="348" x2="440" y2="348" stroke="#e8f5e9"/>
+    <text x="280" y="366">status ENUM</text><line x1="235" y1="374" x2="440" y2="374" stroke="#e8f5e9"/>
+    <text x="280" y="392">image VARCHAR(255)</text><line x1="235" y1="400" x2="440" y2="400" stroke="#e8f5e9"/>
+    <rect x="245" y="408" width="26" height="14" rx="3" fill="#43a047"/>
+    <text x="258" y="419" text-anchor="middle" font-size="8" fill="white" font-weight="bold">UK</text>
+    <text x="280" y="419">vin VARCHAR(50)</text><line x1="235" y1="426" x2="440" y2="426" stroke="#e8f5e9"/>
+    <text x="280" y="444">engine_size VARCHAR(20)</text><line x1="235" y1="452" x2="440" y2="452" stroke="#e8f5e9"/>
+    <text x="280" y="470">doors/seats TINYINT</text><line x1="235" y1="478" x2="440" y2="478" stroke="#e8f5e9"/>
+    <text x="280" y="496">is_featured TINYINT</text><line x1="235" y1="504" x2="440" y2="504" stroke="#e8f5e9"/>
+    <text x="280" y="522">views_count INT</text>
+  </g>
+  <rect x="245" y="537" width="185" height="28" rx="5" fill="#e8f5e9"/>
+  <text x="337" y="554" text-anchor="middle" font-size="10" fill="#2e7d32" font-weight="bold">PK(id)|UK(vin)|IDX(status,brand,price...)</text>
+
+  <!-- TABLE: car_images -->
+  <rect x="460" y="72" width="190" height="235" rx="10" fill="white" stroke="#e65100" stroke-width="2" filter="url(#sh)"/>
+  <rect x="460" y="72" width="190" height="40" rx="10" fill="#e65100"/>
+  <rect x="460" y="98" width="190" height="14" fill="#e65100"/>
+  <text x="555" y="97" text-anchor="middle" font-size="15" font-weight="bold" fill="white">car_images</text>
+  <g font-size="11" fill="#222">
+    <rect x="470" y="120" width="26" height="14" rx="3" fill="#e65100"/>
+    <text x="483" y="131" text-anchor="middle" font-size="8" fill="white" font-weight="bold">PK</text>
+    <text x="504" y="131" font-weight="bold" fill="#e65100">id INT</text>
+    <line x1="460" y1="140" x2="650" y2="140" stroke="#fbe9e7"/>
+    <rect x="470" y="148" width="26" height="14" rx="3" fill="#c62828"/>
+    <text x="483" y="159" text-anchor="middle" font-size="8" fill="white" font-weight="bold">FK</text>
+    <text x="504" y="159" fill="#c62828" font-weight="bold">car_id INT</text>
+    <line x1="460" y1="168" x2="650" y2="168" stroke="#fbe9e7"/>
+    <text x="504" y="186">image_path VARCHAR(255)</text><line x1="460" y1="194" x2="650" y2="194" stroke="#fbe9e7"/>
+    <text x="504" y="212">is_primary TINYINT</text><line x1="460" y1="220" x2="650" y2="220" stroke="#fbe9e7"/>
+    <text x="504" y="238">sort_order INT</text><line x1="460" y1="246" x2="650" y2="246" stroke="#fbe9e7"/>
+    <text x="504" y="264">created_at TIMESTAMP</text>
+  </g>
+  <rect x="470" y="282" width="170" height="18" rx="5" fill="#fbe9e7"/>
+  <text x="555" y="295" text-anchor="middle" font-size="10" fill="#e65100" font-weight="bold">FK→cars(id) CASCADE DELETE</text>
+
+  <!-- TABLE: customers -->
+  <rect x="670" y="72" width="195" height="380" rx="10" fill="white" stroke="#6a1b9a" stroke-width="2" filter="url(#sh)"/>
+  <rect x="670" y="72" width="195" height="40" rx="10" fill="#6a1b9a"/>
+  <rect x="670" y="98" width="195" height="14" fill="#6a1b9a"/>
+  <text x="767" y="97" text-anchor="middle" font-size="15" font-weight="bold" fill="white">customers</text>
+  <g font-size="11" fill="#222">
+    <rect x="680" y="120" width="26" height="14" rx="3" fill="#6a1b9a"/>
+    <text x="693" y="131" text-anchor="middle" font-size="8" fill="white" font-weight="bold">PK</text>
+    <text x="715" y="131" font-weight="bold" fill="#6a1b9a">id INT</text>
+    <line x1="670" y1="140" x2="865" y2="140" stroke="#ede7f6"/>
+    <text x="715" y="158">full_name VARCHAR(100)</text><line x1="670" y1="166" x2="865" y2="166" stroke="#ede7f6"/>
+    <rect x="680" y="174" width="26" height="14" rx="3" fill="#43a047"/>
+    <text x="693" y="185" text-anchor="middle" font-size="8" fill="white" font-weight="bold">UK</text>
+    <text x="715" y="185">email VARCHAR(100)</text><line x1="670" y1="194" x2="865" y2="194" stroke="#ede7f6"/>
+    <text x="715" y="212">password VARCHAR(255)</text><line x1="670" y1="220" x2="865" y2="220" stroke="#ede7f6"/>
+    <text x="715" y="238">phone VARCHAR(20)</text><line x1="670" y1="246" x2="865" y2="246" stroke="#ede7f6"/>
+    <text x="715" y="264">address TEXT</text><line x1="670" y1="272" x2="865" y2="272" stroke="#ede7f6"/>
+    <text x="715" y="290">city / state VARCHAR</text><line x1="670" y1="298" x2="865" y2="298" stroke="#ede7f6"/>
+    <text x="715" y="316">avatar VARCHAR(255)</text><line x1="670" y1="324" x2="865" y2="324" stroke="#ede7f6"/>
+    <text x="715" y="342">is_verified TINYINT</text><line x1="670" y1="350" x2="865" y2="350" stroke="#ede7f6"/>
+    <text x="715" y="368">status ENUM</text><line x1="670" y1="376" x2="865" y2="376" stroke="#ede7f6"/>
+    <text x="715" y="394">created_at TIMESTAMP</text>
+  </g>
+  <rect x="680" y="414" width="175" height="28" rx="5" fill="#ede7f6"/>
+  <text x="767" y="428" text-anchor="middle" font-size="10" fill="#6a1b9a" font-weight="bold">PK(id)|UK(email)|IDX(phone,status)</text>
+  <text x="767" y="442" text-anchor="middle" font-size="10" fill="#555">verify_token|reset_token</text>
+
+  <!-- TABLE: orders -->
+  <rect x="460" y="325" width="190" height="370" rx="10" fill="white" stroke="#c62828" stroke-width="2" filter="url(#sh)"/>
+  <rect x="460" y="325" width="190" height="40" rx="10" fill="#c62828"/>
+  <rect x="460" y="351" width="190" height="14" fill="#c62828"/>
+  <text x="555" y="350" text-anchor="middle" font-size="15" font-weight="bold" fill="white">orders</text>
+  <g font-size="11" fill="#222">
+    <rect x="470" y="373" width="26" height="14" rx="3" fill="#c62828"/>
+    <text x="483" y="384" text-anchor="middle" font-size="8" fill="white" font-weight="bold">PK</text>
+    <text x="504" y="384" font-weight="bold" fill="#c62828">id INT</text>
+    <line x1="460" y1="393" x2="650" y2="393" stroke="#ffcdd2"/>
+    <rect x="470" y="401" width="26" height="14" rx="3" fill="#43a047"/>
+    <text x="483" y="412" text-anchor="middle" font-size="8" fill="white" font-weight="bold">UK</text>
+    <text x="504" y="412">order_number VARCHAR(20)</text>
+    <line x1="460" y1="420" x2="650" y2="420" stroke="#ffcdd2"/>
+    <rect x="470" y="428" width="26" height="14" rx="3" fill="#c62828"/>
+    <text x="483" y="439" text-anchor="middle" font-size="8" fill="white" font-weight="bold">FK</text>
+    <text x="504" y="439" fill="#c62828" font-weight="bold">customer_id INT</text>
+    <line x1="460" y1="448" x2="650" y2="448" stroke="#ffcdd2"/>
+    <rect x="470" y="456" width="26" height="14" rx="3" fill="#c62828"/>
+    <text x="483" y="467" text-anchor="middle" font-size="8" fill="white" font-weight="bold">FK</text>
+    <text x="504" y="467" fill="#c62828" font-weight="bold">car_id INT</text>
+    <line x1="460" y1="476" x2="650" y2="476" stroke="#ffcdd2"/>
+    <text x="504" y="494">order_type ENUM</text><line x1="460" y1="502" x2="650" y2="502" stroke="#ffcdd2"/>
+    <text x="504" y="520">status ENUM</text><line x1="460" y1="528" x2="650" y2="528" stroke="#ffcdd2"/>
+    <text x="504" y="546">total_price DECIMAL</text><line x1="460" y1="554" x2="650" y2="554" stroke="#ffcdd2"/>
+    <text x="504" y="572">deposit_amount DECIMAL</text><line x1="460" y1="580" x2="650" y2="580" stroke="#ffcdd2"/>
+    <text x="504" y="598">customer_name/phone</text><line x1="460" y1="606" x2="650" y2="606" stroke="#ffcdd2"/>
+    <text x="504" y="624">created_at TIMESTAMP</text>
+  </g>
+  <rect x="470" y="668" width="170" height="18" rx="5" fill="#ffebee"/>
+  <text x="555" y="681" text-anchor="middle" font-size="9" fill="#c62828" font-weight="bold">FK→customers(CASCADE)|FK→cars(RESTRICT)</text>
+
+  <!-- TABLE: cart -->
+  <rect x="875" y="72" width="160" height="190" rx="10" fill="white" stroke="#f57f17" stroke-width="2" filter="url(#sh)"/>
+  <rect x="875" y="72" width="160" height="40" rx="10" fill="#f57f17"/>
+  <rect x="875" y="98" width="160" height="14" fill="#f57f17"/>
+  <text x="955" y="97" text-anchor="middle" font-size="15" font-weight="bold" fill="white">cart</text>
+  <g font-size="11" fill="#222">
+    <rect x="885" y="120" width="26" height="14" rx="3" fill="#f57f17"/>
+    <text x="898" y="131" text-anchor="middle" font-size="8" fill="white" font-weight="bold">PK</text>
+    <text x="920" y="131" font-weight="bold" fill="#f57f17">id INT</text><line x1="875" y1="140" x2="1035" y2="140" stroke="#fff3e0"/>
+    <rect x="885" y="148" width="26" height="14" rx="3" fill="#c62828"/>
+    <text x="898" y="159" text-anchor="middle" font-size="8" fill="white" font-weight="bold">FK</text>
+    <text x="920" y="159" fill="#c62828">customer_id INT</text><line x1="875" y1="168" x2="1035" y2="168" stroke="#fff3e0"/>
+    <rect x="885" y="176" width="26" height="14" rx="3" fill="#c62828"/>
+    <text x="898" y="187" text-anchor="middle" font-size="8" fill="white" font-weight="bold">FK</text>
+    <text x="920" y="187" fill="#c62828">car_id INT</text><line x1="875" y1="196" x2="1035" y2="196" stroke="#fff3e0"/>
+    <text x="920" y="214">added_at TIMESTAMP</text>
+  </g>
+  <rect x="885" y="228" width="140" height="28" rx="5" fill="#fff3e0"/>
+  <text x="955" y="242" text-anchor="middle" font-size="10" fill="#e65100" font-weight="bold">UK(customer_id,car_id)</text>
+  <text x="955" y="256" text-anchor="middle" font-size="10" fill="#555">CASCADE DELETE</text>
+
+  <!-- TABLE: wishlist -->
+  <rect x="875" y="285" width="160" height="175" rx="10" fill="white" stroke="#c62828" stroke-width="2" filter="url(#sh)"/>
+  <rect x="875" y="285" width="160" height="40" rx="10" fill="#c62828"/>
+  <rect x="875" y="311" width="160" height="14" fill="#c62828"/>
+  <text x="955" y="310" text-anchor="middle" font-size="15" font-weight="bold" fill="white">wishlist</text>
+  <g font-size="11" fill="#222">
+    <rect x="885" y="332" width="26" height="14" rx="3" fill="#c62828"/>
+    <text x="898" y="343" text-anchor="middle" font-size="8" fill="white" font-weight="bold">PK</text>
+    <text x="920" y="343" font-weight="bold" fill="#c62828">id INT</text><line x1="875" y1="352" x2="1035" y2="352" stroke="#ffcdd2"/>
+    <rect x="885" y="360" width="26" height="14" rx="3" fill="#555"/>
+    <text x="898" y="371" text-anchor="middle" font-size="8" fill="white" font-weight="bold">FK</text>
+    <text x="920" y="371">customer_id INT</text><line x1="875" y1="380" x2="1035" y2="380" stroke="#ffcdd2"/>
+    <rect x="885" y="388" width="26" height="14" rx="3" fill="#555"/>
+    <text x="898" y="399" text-anchor="middle" font-size="8" fill="white" font-weight="bold">FK</text>
+    <text x="920" y="399">car_id INT</text><line x1="875" y1="408" x2="1035" y2="408" stroke="#ffcdd2"/>
+    <text x="920" y="426">added_at TIMESTAMP</text>
+  </g>
+  <rect x="885" y="436" width="140" height="16" rx="5" fill="#ffebee"/>
+  <text x="955" y="449" text-anchor="middle" font-size="10" fill="#c62828" font-weight="bold">UK(customer_id,car_id)</text>
+
+  <!-- TABLE: reviews -->
+  <rect x="875" y="480" width="160" height="190" rx="10" fill="white" stroke="#1565c0" stroke-width="2" filter="url(#sh)"/>
+  <rect x="875" y="480" width="160" height="40" rx="10" fill="#1565c0"/>
+  <rect x="875" y="506" width="160" height="14" fill="#1565c0"/>
+  <text x="955" y="505" text-anchor="middle" font-size="15" font-weight="bold" fill="white">reviews</text>
+  <g font-size="11" fill="#222">
+    <rect x="885" y="528" width="26" height="14" rx="3" fill="#1565c0"/>
+    <text x="898" y="539" text-anchor="middle" font-size="8" fill="white" font-weight="bold">PK</text>
+    <text x="920" y="539" font-weight="bold" fill="#1565c0">id INT</text><line x1="875" y1="548" x2="1035" y2="548" stroke="#e3eaf5"/>
+    <rect x="885" y="556" width="26" height="14" rx="3" fill="#555"/>
+    <text x="898" y="567" text-anchor="middle" font-size="8" fill="white" font-weight="bold">FK</text>
+    <text x="920" y="567">car_id INT</text><line x1="875" y1="576" x2="1035" y2="576" stroke="#e3eaf5"/>
+    <rect x="885" y="584" width="26" height="14" rx="3" fill="#555"/>
+    <text x="898" y="595" text-anchor="middle" font-size="8" fill="white" font-weight="bold">FK</text>
+    <text x="920" y="595">customer_id INT</text><line x1="875" y1="604" x2="1035" y2="604" stroke="#e3eaf5"/>
+    <text x="920" y="622">rating TINYINT(1-5)</text><line x1="875" y1="630" x2="1035" y2="630" stroke="#e3eaf5"/>
+    <text x="920" y="648">comment TEXT</text><line x1="875" y1="656" x2="1035" y2="656" stroke="#e3eaf5"/>
+    <text x="920" y="674">is_approved TINYINT</text>
+  </g>
+
+  <!-- TABLE: activity_log -->
+  <rect x="1055" y="72" width="130" height="210" rx="10" fill="white" stroke="#37474f" stroke-width="2" filter="url(#sh)"/>
+  <rect x="1055" y="72" width="130" height="40" rx="10" fill="#37474f"/>
+  <rect x="1055" y="98" width="130" height="14" fill="#37474f"/>
+  <text x="1120" y="97" text-anchor="middle" font-size="13" font-weight="bold" fill="white">activity_log</text>
+  <g font-size="11" fill="#222">
+    <rect x="1065" y="120" width="26" height="14" rx="3" fill="#37474f"/>
+    <text x="1078" y="131" text-anchor="middle" font-size="8" fill="white" font-weight="bold">PK</text>
+    <text x="1100" y="131" font-weight="bold" fill="#37474f">id</text><line x1="1055" y1="140" x2="1185" y2="140" stroke="#eceff1"/>
+    <rect x="1065" y="148" width="26" height="14" rx="3" fill="#555"/>
+    <text x="1078" y="159" text-anchor="middle" font-size="8" fill="white" font-weight="bold">FK</text>
+    <text x="1100" y="159">admin_id</text><line x1="1055" y1="168" x2="1185" y2="168" stroke="#eceff1"/>
+    <text x="1100" y="186">action</text><line x1="1055" y1="194" x2="1185" y2="194" stroke="#eceff1"/>
+    <text x="1100" y="212">details TEXT</text><line x1="1055" y1="220" x2="1185" y2="220" stroke="#eceff1"/>
+    <text x="1100" y="238">ip_address</text><line x1="1055" y1="246" x2="1185" y2="246" stroke="#eceff1"/>
+    <text x="1100" y="264">created_at</text>
+  </g>
+
+  <!-- TABLE: site_settings -->
+  <rect x="1055" y="300" width="130" height="160" rx="10" fill="white" stroke="#f39c12" stroke-width="2" filter="url(#sh)"/>
+  <rect x="1055" y="300" width="130" height="40" rx="10" fill="#f39c12"/>
+  <rect x="1055" y="326" width="130" height="14" fill="#f39c12"/>
+  <text x="1120" y="325" text-anchor="middle" font-size="12" font-weight="bold" fill="white">site_settings</text>
+  <g font-size="11" fill="#222">
+    <rect x="1065" y="348" width="26" height="14" rx="3" fill="#f39c12"/>
+    <text x="1078" y="359" text-anchor="middle" font-size="8" fill="white" font-weight="bold">PK</text>
+    <text x="1100" y="359" font-weight="bold" fill="#e65100">id INT</text><line x1="1055" y1="368" x2="1185" y2="368" stroke="#fff8e1"/>
+    <rect x="1065" y="376" width="26" height="14" rx="3" fill="#43a047"/>
+    <text x="1078" y="387" text-anchor="middle" font-size="8" fill="white" font-weight="bold">UK</text>
+    <text x="1100" y="387">setting_key</text><line x1="1055" y1="396" x2="1185" y2="396" stroke="#fff8e1"/>
+    <text x="1100" y="414">setting_val TEXT</text><line x1="1055" y1="422" x2="1185" y2="422" stroke="#fff8e1"/>
+    <text x="1100" y="440">updated_at</text>
+  </g>
+
+  <!-- RELATIONSHIPS -->
+  <!-- admins → activity_log -->
+  <path d="M215 250 Q630 240 1055 180" fill="none" stroke="#37474f" stroke-width="1.8" stroke-dasharray="7,3" marker-end="url(#arr)"/>
+  <rect x="540" y="226" width="100" height="18" rx="5" fill="white" stroke="#37474f" stroke-width="1"/>
+  <text x="590" y="239" text-anchor="middle" font-size="10" fill="#37474f" font-weight="bold">يسجّل 1:N</text>
+
+  <!-- admins → cars (manages) -->
+  <path d="M215 300 L233 300" fill="none" stroke="#1565c0" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#arr)"/>
+
+  <!-- cars → car_images -->
+  <path d="M440 250 L458 250" fill="none" stroke="#e65100" stroke-width="1.8" marker-end="url(#arr)"/>
+  <text x="449" y="244" text-anchor="middle" font-size="10" fill="#e65100">1:N</text>
+
+  <!-- cars → orders (car_id) -->
+  <path d="M440 350 L458 450" fill="none" stroke="#c62828" stroke-width="1.8" marker-end="url(#arr)"/>
+  <text x="442" y="410" font-size="10" fill="#c62828">1:N</text>
+
+  <!-- customers → orders -->
+  <path d="M670 350 L652 500" fill="none" stroke="#c62828" stroke-width="1.8" marker-end="url(#arr)"/>
+  <text x="672" y="430" font-size="10" fill="#c62828">1:N</text>
+
+  <!-- customers → cart -->
+  <path d="M865 200 L875 200" fill="none" stroke="#f57f17" stroke-width="1.8" marker-end="url(#arr)"/>
+  <!-- customers → wishlist -->
+  <path d="M865 300 L875 350" fill="none" stroke="#c62828" stroke-width="1.8" marker-end="url(#arr)"/>
+  <!-- customers → reviews -->
+  <path d="M865 380 L875 590" fill="none" stroke="#1565c0" stroke-width="1.8" marker-end="url(#arr)"/>
+  <!-- cars → reviews -->
+  <path d="M440 420 Q660 550 873 580" fill="none" stroke="#1565c0" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#arr)"/>
+
+  <!-- Legend -->
+  <rect x="20" y="626" width="400" height="58" rx="8" fill="white" stroke="#ccc" stroke-width="1.5"/>
+  <text x="220" y="646" text-anchor="middle" font-size="12" font-weight="bold" fill="#333">المفتاح</text>
+  <rect x="36" y="654" width="24" height="14" rx="3" fill="#c0392b"/>
+  <text x="48" y="665" text-anchor="middle" font-size="8" fill="white" font-weight="bold">PK</text>
+  <text x="70" y="665" font-size="11" fill="#333">أساسي</text>
+  <rect x="120" y="654" width="24" height="14" rx="3" fill="#2e7d32"/>
+  <text x="132" y="665" text-anchor="middle" font-size="8" fill="white" font-weight="bold">UK</text>
+  <text x="152" y="665" font-size="11" fill="#333">فريد</text>
+  <rect x="200" y="654" width="24" height="14" rx="3" fill="#555"/>
+  <text x="212" y="665" text-anchor="middle" font-size="8" fill="white" font-weight="bold">FK</text>
+  <text x="232" y="665" font-size="11" fill="#333">أجنبي</text>
+  <line x1="286" y1="661" x2="330" y2="661" stroke="#c0392b" stroke-width="1.8" stroke-dasharray="5,3"/>
+  <text x="344" y="665" font-size="11" fill="#333">علاقة</text>
+</svg>

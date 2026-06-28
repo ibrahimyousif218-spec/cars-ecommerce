@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>لوحة التحكم — معرض السيارات</title>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&family=Bebas+Neue&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    :root{ --bg-primary:#080c10; --bg-secondary:#0f1419; --bg-card:#141b24; --bg-card2:#1a2332;
+           --border:#2a3a50; --accent:#e8b84b; --accent-glow:rgba(232,184,75,.15);
+           --text-primary:#e8edf5; --text-secondary:#8fa3bf; --text-muted:#4a6080;
+           --red:#e63946; --green:#2ec4b6; --blue:#4361ee; --sidebar-w:270px; --header-h:66px; }
+    body{background:var(--bg-primary);color:var(--text-primary);font-family:'Tajawal',sans-serif;direction:rtl;margin:0}
+    .layout{display:flex;min-height:100vh}
+    .sidebar{width:var(--sidebar-w);background:var(--bg-secondary);border-left:1px solid var(--border);position:fixed;top:0;right:0;height:100vh;display:flex;flex-direction:column;z-index:100}
+    .sidebar-logo{padding:22px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px}
+    .logo-ico{width:44px;height:44px;background:linear-gradient(135deg,var(--accent),#c99a30);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px}
+    .logo-t .m{font-family:'Bebas Neue';font-size:18px;color:var(--accent);letter-spacing:1px;display:block}
+    .logo-t .s{font-size:10px;color:var(--text-muted)}
+    .sidebar-nav{flex:1;padding:12px;overflow-y:auto}
+    .nav-sec{font-size:10px;font-weight:700;color:var(--text-muted);letter-spacing:2px;padding:12px 10px 6px;text-transform:uppercase}
+    .nav-item{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:10px;color:var(--text-secondary);font-size:13px;font-weight:500;transition:.2s;cursor:pointer;margin-bottom:2px;text-decoration:none}
+    .nav-item:hover{background:var(--accent-glow);color:var(--text-primary)}
+    .nav-item.active{background:linear-gradient(135deg,var(--accent-glow),rgba(232,184,75,.12));color:var(--accent);border-right:3px solid var(--accent)}
+    .nav-item .ic{font-size:16px;width:18px;text-align:center}
+    .nav-badge{margin-right:auto;background:var(--accent);color:#080c10;font-size:10px;font-weight:700;padding:2px 7px;border-radius:20px}
+    .sidebar-user{padding:14px 18px;border-top:1px solid var(--border);display:flex;align-items:center;gap:10px}
+    .u-ava{width:36px;height:36px;background:linear-gradient(135deg,var(--blue),var(--accent));border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700}
+    .u-info .name{font-size:12px;font-weight:600;color:var(--text-primary)}
+    .u-info .role{font-size:10px;color:var(--accent)}
+    .logout-ico{width:30px;height:30px;border-radius:50%;background:rgba(230,57,70,.1);border:1px solid rgba(230,57,70,.2);color:var(--red);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:14px;margin-right:auto;transition:.2s}
+    .logout-ico:hover{background:var(--red);color:white}
+    .main{flex:1;margin-right:var(--sidebar-w);display:flex;flex-direction:column}
+    .header{height:var(--header-h);background:var(--bg-secondary);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 28px;gap:16px;position:sticky;top:0;z-index:50}
+    .header-title{font-size:20px;font-weight:700;flex:1}
+    .header-title span{color:var(--accent)}
+    .page{flex:1;padding:28px}
+    .stats-g{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px}
+    .s-card{background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:20px;display:flex;align-items:center;gap:14px;position:relative;overflow:hidden;transition:.2s}
+    .s-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;border-radius:14px 14px 0 0}
+    .s-card.gold::before{background:linear-gradient(90deg,var(--accent),transparent)}
+    .s-card.green::before{background:linear-gradient(90deg,var(--green),transparent)}
+    .s-card.blue::before{background:linear-gradient(90deg,var(--blue),transparent)}
+    .s-card.red::before{background:linear-gradient(90deg,var(--red),transparent)}
+    .s-card:hover{border-color:#344a63;transform:translateY(-2px)}
+    .s-ico{width:50px;height:50px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:22px}
+    .s-card.gold .s-ico{background:rgba(232,184,75,.12)}
+    .s-card.green .s-ico{background:rgba(46,196,182,.12)}
+    .s-card.blue .s-ico{background:rgba(67,97,238,.12)}
+    .s-card.red .s-ico{background:rgba(230,57,70,.12)}
+    .s-val{font-size:26px;font-weight:800;color:var(--text-primary);line-height:1}
+    .s-lbl{font-size:12px;color:var(--text-muted);margin-top:4px}
+    .grid-2{display:grid;grid-template-columns:2fr 1fr;gap:20px}
+    .card{background:var(--bg-card);border:1px solid var(--border);border-radius:14px;overflow:hidden}
+    .card-head{padding:16px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+    .card-title{font-size:15px;font-weight:700;color:var(--text-primary);display:flex;align-items:center;gap:8px}
+    .card-body{padding:20px}
+    table{width:100%;border-collapse:collapse}
+    th{padding:10px 14px;font-size:11px;font-weight:700;color:var(--text-muted);text-align:right;border-bottom:1px solid var(--border);background:var(--bg-card2)}
+    td{padding:12px 14px;font-size:13px;color:var(--text-primary);border-bottom:1px solid var(--border);vertical-align:middle}
+    tr:last-child td{border:none}
+    tr:hover td{background:rgba(232,184,75,.03)}
+    .badge{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:600}
+    .badge::before{content:'';width:5px;height:5px;border-radius:50%;background:currentColor}
+    .bg{background:rgba(46,196,182,.15);color:var(--green);border:1px solid rgba(46,196,182,.2)}
+    .by{background:rgba(232,184,75,.15);color:var(--accent);border:1px solid rgba(232,184,75,.2)}
+    .br{background:rgba(230,57,70,.15);color:var(--red);border:1px solid rgba(230,57,70,.2)}
+    .bb{background:rgba(67,97,238,.15);color:#748ffc;border:1px solid rgba(67,97,238,.2)}
+    .btn-xs{display:inline-flex;align-items:center;gap:4px;padding:5px 10px;border-radius:6px;font-family:'Tajawal',sans-serif;font-size:12px;font-weight:600;cursor:pointer;border:none;transition:.2s}
+    .btn-p{background:linear-gradient(135deg,var(--accent),#c99a30);color:#080c10}
+    .btn-s{background:var(--bg-card2);color:var(--text-primary);border:1px solid var(--border)}
+    .btn-s:hover{border-color:var(--accent);color:var(--accent)}
+    .btn-d{background:rgba(230,57,70,.1);color:var(--red);border:1px solid rgba(230,57,70,.2)}
+    .btn-d:hover{background:var(--red);color:white}
+    .bar-chart{display:flex;align-items:flex-end;gap:8px;height:80px;padding:8px 0}
+    .bar-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px}
+    .bar{width:100%;background:linear-gradient(to top,var(--accent),rgba(232,184,75,.3));border-radius:3px 3px 0 0;transition:height .5s ease}
+    .bar-lbl{font-size:9px;color:var(--text-muted);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:100%}
+    .store-link-btn{display:inline-flex;align-items:center;gap:8px;padding:9px 18px;background:rgba(46,196,182,.1);color:var(--green);border:1px solid rgba(46,196,182,.2);border-radius:10px;font-size:13px;font-weight:600;text-decoration:none;transition:.2s}
+    .store-link-btn:hover{background:var(--green);color:#080c10}
+    .spinner{width:36px;height:36px;border:3px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin .8s linear infinite;margin:20px auto}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .toast-container{position:fixed;top:20px;left:20px;z-index:9999;display:flex;flex-direction:column;gap:8px}
+    .toast{background:var(--bg-card);border:1px solid #344a63;border-radius:10px;padding:12px 16px;display:flex;align-items:center;gap:10px;min-width:260px;box-shadow:0 10px 30px rgba(0,0,0,.5);animation:tin .3s ease}
+    @keyframes tin{from{opacity:0;transform:translateX(-20px)}to{opacity:1;transform:translateX(0)}}
+    .toast.s{border-right:4px solid var(--green)}.toast.e{border-right:4px solid var(--red)}
+  </style>
+</head>
+<body>
+<div class="toast-container" id="toasts"></div>
+
+<div class="layout">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-ico">🚘</div>
+      <div class="logo-t"><span class="m">CAR STORE</span><span class="s">لوحة الإدارة</span></div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-sec">الرئيسية</div>
+      <a href="dashboard.html" class="nav-item active"><span class="ic">📊</span>لوحة التحكم</a>
+      <a href="cars-manage.html" class="nav-item"><span class="ic">🚗</span>إدارة السيارات<span class="nav-badge" id="carsCount">0</span></a>
+      <a href="orders-manage.html" class="nav-item"><span class="ic">📋</span>الطلبات<span class="nav-badge" id="ordersCount">0</span></a>
+      <div class="nav-sec">المستخدمون</div>
+      <a href="customers-manage.html" class="nav-item"><span class="ic">👥</span>العملاء</a>
+      <a href="reviews-manage.html" class="nav-item"><span class="ic">⭐</span>التقييمات</a>
+      <div class="nav-sec">التقارير</div>
+      <a href="#" class="nav-item" onclick="exportCsv()"><span class="ic">📥</span>تصدير CSV</a>
+      <div class="nav-sec">الموقع</div>
+      <a href="../index.html" target="_blank" class="nav-item"><span class="ic">🌐</span>عرض الموقع</a>
+    </nav>
+    <div class="sidebar-user">
+      <div class="u-ava" id="adminAvatar">م</div>
+      <div class="u-info"><div class="name" id="adminName">المدير</div><div class="role">مدير النظام</div></div>
+      <div class="logout-ico" onclick="doLogout()" title="خروج">↗</div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+    <header class="header">
+      <div class="header-title">لوحة <span>التحكم</span></div>
+      <a href="cars-manage.html" class="btn-xs btn-p">➕ إضافة سيارة</a>
+      <a href="../index.html" target="_blank" class="store-link-btn">🌐 الموقع الإلكتروني</a>
+    </header>
+
+    <div class="page">
+      <!-- STATS -->
+      <div class="stats-g">
+        <div class="s-card gold"><div class="s-ico">🚗</div><div><div class="s-val" id="sCars">—</div><div class="s-lbl">إجمالي السيارات</div></div></div>
+        <div class="s-card green"><div class="s-ico">✅</div><div><div class="s-val" id="sAvail">—</div><div class="s-lbl">متاحة للبيع</div></div></div>
+        <div class="s-card blue"><div class="s-ico">📋</div><div><div class="s-val" id="sOrders">—</div><div class="s-lbl">إجمالي الطلبات</div></div></div>
+        <div class="s-card red"><div class="s-ico">👥</div><div><div class="s-val" id="sCustomers">—</div><div class="s-lbl">العملاء المسجلون</div></div></div>
+      </div>
+
+      <!-- REVENUE + INVENTORY -->
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px">
+        <div class="s-card gold" style="flex-direction:column;align-items:flex-start">
+          <div style="font-size:12px;color:var(--text-muted);margin-bottom:6px">💰 قيمة المخزون (المتاح + المحجوز)</div>
+          <div style="font-family:'Bebas Neue';font-size:28px;color:var(--accent)" id="sValue">—</div>
+        </div>
+        <div class="s-card green" style="flex-direction:column;align-items:flex-start">
+          <div style="font-size:12px;color:var(--text-muted);margin-bottom:6px">📈 إيرادات الطلبات المكتملة</div>
+          <div style="font-family:'Bebas Neue';font-size:28px;color:var(--green)" id="sRevenue">—</div>
+        </div>
+      </div>
+
+      <!-- GRID: RECENT CARS + TOP BRANDS -->
+      <div class="grid-2" style="margin-bottom:20px">
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title">🚗 أحدث السيارات</div>
+            <a href="cars-manage.html" class="btn-xs btn-s">عرض الكل</a>
+          </div>
+          <div style="overflow-x:auto">
+            <table>
+              <thead><tr><th>السيارة</th><th>السعر</th><th>الحالة</th><th>التاريخ</th></tr></thead>
+              <tbody id="recentCarsBody"><tr><td colspan="4" style="text-align:center;padding:30px"><div class="spinner"></div></td></tr></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><div class="card-title">🏆 أكثر الماركات</div></div>
+          <div class="card-body">
+            <div id="brandsChart" class="bar-chart"></div>
+            <div id="brandsList" style="margin-top:12px;display:flex;flex-direction:column;gap:8px"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RECENT ORDERS -->
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">📋 أحدث الطلبات</div>
+          <a href="orders-manage.html" class="btn-xs btn-s">عرض الكل</a>
+        </div>
+        <div style="overflow-x:auto">
+          <table>
+            <thead><tr><th>رقم الطلب</th><th>السيارة</th><th>العميل</th><th>النوع</th><th>الحالة</th><th>المبلغ</th><th>التاريخ</th></tr></thead>
+            <tbody id="recentOrdersBody"><tr><td colspan="7" style="text-align:center;padding:30px"><div class="spinner"></div></td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/axios@1.6.0/dist/axios.min.js"></script>
+<script>
+const http = axios.create({ baseURL: '', withCredentials: true });
+
+function showToast(msg, type='s') {
+  const c = document.getElementById('toasts');
+  const el = document.createElement('div');
+  el.className = `toast ${type}`;
+  el.innerHTML = `<span style="font-size:18px">${type==='s'?'✅':'❌'}</span><span style="font-size:13px;color:#e8edf5">${msg}</span>`;
+  c.appendChild(el);
+  setTimeout(()=>el.remove(), 3500);
+}
+
+function fNum(n) { return new Intl.NumberFormat('ar-SA').format(n||0); }
+function fPrice(n) { return fNum(n) + ' ج.س'; }
+function fDate(d) { return d ? new Date(d).toLocaleDateString('ar-SA',{year:'numeric',month:'short',day:'numeric'}) : '—'; }
+
+function statusBadge(st) {
+  const map = {'متاح':'bg','محجوز':'by','مباع':'br'};
+  return `<span class="badge ${map[st]||'bb'}">${st}</span>`;
+}
+function orderStatusBadge(st) {
+  const map={'انتظار':'by','مؤكد':'bg','ملغي':'br','مكتمل':'bb'};
+  return `<span class="badge ${map[st]||'bb'}">${st}</span>`;
+}
+
+async function checkAdmin() {
+  try {
+    const r = await http.get('api/login.php?action=check');
+    if (!r.data.authenticated) { window.location.href='login.html'; return; }
+    const a = r.data.admin;
+    document.getElementById('adminName').textContent = a.full_name || a.username;
+    document.getElementById('adminAvatar').textContent = (a.full_name||'م').charAt(0).toUpperCase();
+  } catch(e) { window.location.href='login.html'; }
+}
+
+async function loadStats() {
+  try {
+    const r = await http.get('api/cars.php?action=stats');
+    if (!r.data.success) return;
+    const d = r.data.data;
+    document.getElementById('sCars').textContent      = fNum(d.total);
+    document.getElementById('sAvail').textContent     = fNum(d.available);
+    document.getElementById('sOrders').textContent    = fNum(d.orders);
+    document.getElementById('sCustomers').textContent = fNum(d.customers);
+    document.getElementById('sValue').textContent     = fPrice(d.inventory_value);
+    document.getElementById('sRevenue').textContent   = fPrice(d.revenue);
+    document.getElementById('carsCount').textContent  = d.total;
+    document.getElementById('ordersCount').textContent= d.orders;
+
+    // Brands chart
+    if (d.top_brands.length) {
+      const max = Math.max(...d.top_brands.map(b=>b.cnt));
+      const chart = document.getElementById('brandsChart');
+      const list  = document.getElementById('brandsList');
+      chart.innerHTML = d.top_brands.map(b=>`
+        <div class="bar-item">
+          <div class="bar" style="height:${Math.max(6,(b.cnt/max)*70)}px"></div>
+          <span class="bar-lbl">${b.brand}</span>
+        </div>`).join('');
+      list.innerHTML = d.top_brands.map(b=>`
+        <div style="display:flex;align-items:center;gap:8px">
+          <span style="font-size:11px;color:var(--text-muted);width:60px;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${b.brand}</span>
+          <div style="flex:1;height:6px;background:var(--bg-card2);border-radius:3px;overflow:hidden"><div style="height:100%;width:${(b.cnt/max*100).toFixed(0)}%;background:linear-gradient(90deg,var(--accent),rgba(232,184,75,.4));border-radius:3px"></div></div>
+          <span style="font-size:11px;font-weight:700;color:var(--accent)">${b.cnt}</span>
+        </div>`).join('');
+    }
+  } catch(e) {}
+}
+
+async function loadRecentCars() {
+  try {
+    const r = await http.get('api/cars.php?action=list&page=1&limit=6&sort=created_at&order=DESC');
+    const tb = document.getElementById('recentCarsBody');
+    if (!r.data.success || !r.data.data.length) { tb.innerHTML='<tr><td colspan="4" style="text-align:center;color:var(--text-muted);padding:20px">لا توجد سيارات</td></tr>'; return; }
+    tb.innerHTML = r.data.data.map(c=>`
+      <tr>
+        <td><strong style="font-size:14px">${c.brand} ${c.model}</strong><br><span style="font-size:11px;color:var(--text-muted)">${c.year} — ${c.color}</span></td>
+        <td style="color:var(--accent);font-weight:700;font-size:15px">${fPrice(c.price)}</td>
+        <td>${statusBadge(c.status)}</td>
+        <td style="color:var(--text-muted);font-size:12px">${fDate(c.created_at)}</td>
+      </tr>`).join('');
+  } catch(e) {}
+}
+
+async function loadRecentOrders() {
+  try {
+    const r = await http.get('api/cars.php?action=orders_list&page=1');
+    const tb = document.getElementById('recentOrdersBody');
+    if (!r.data.success || !r.data.data.length) { tb.innerHTML='<tr><td colspan="7" style="text-align:center;color:var(--text-muted);padding:20px">لا توجد طلبات</td></tr>'; return; }
+    tb.innerHTML = r.data.data.slice(0,8).map(o=>`
+      <tr>
+        <td style="font-family:monospace;font-size:12px;color:var(--accent)">${o.order_number}</td>
+        <td>${o.brand} ${o.model} ${o.year}</td>
+        <td>${o.customer_name}<br><span style="font-size:11px;color:var(--text-muted)">${o.customer_phone}</span></td>
+        <td><span class="badge bb">${o.order_type}</span></td>
+        <td>${orderStatusBadge(o.status)}</td>
+        <td style="color:var(--green);font-weight:700">${fPrice(o.total_price)}</td>
+        <td style="color:var(--text-muted);font-size:12px">${fDate(o.created_at)}</td>
+      </tr>`).join('');
+  } catch(e) {}
+}
+
+function exportCsv() { window.open('api/cars.php?action=export_csv','_blank'); }
+
+async function doLogout() {
+  await http.get('api/login.php?action=logout');
+  window.location.href = 'login.html';
+}
+
+document.addEventListener('DOMContentLoaded', async () => {
+  await checkAdmin();
+  loadStats();
+  loadRecentCars();
+  loadRecentOrders();
+});
+</script>
+</body>
+</html>

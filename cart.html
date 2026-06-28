@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>سلة التسوق — معرض السيارات الوطني</title>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&family=Bebas+Neue&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .cart-layout{display:grid;grid-template-columns:1fr 340px;gap:24px;max-width:1100px;margin:28px auto;padding:0 20px}
+    .cart-item{display:flex;gap:16px;background:white;border-radius:var(--r-lg);padding:18px;box-shadow:var(--shadow-sm);margin-bottom:14px;align-items:center}
+    .cart-img{width:110px;height:80px;border-radius:var(--r-md);background:var(--bg-light);display:flex;align-items:center;justify-content:center;font-size:36px;flex-shrink:0;overflow:hidden}
+    .cart-img img{width:100%;height:100%;object-fit:cover}
+    .cart-info{flex:1}
+    .cart-name{font-size:16px;font-weight:700;color:var(--text-dark);margin-bottom:4px}
+    .cart-specs{font-size:12px;color:var(--text-muted);margin-bottom:8px}
+    .cart-price{font-size:18px;font-weight:800;color:var(--primary)}
+    .cart-remove{background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.2);color:#ef4444;border-radius:8px;padding:8px 12px;cursor:pointer;font-family:Tajawal;font-size:12px;transition:.2s}
+    .cart-remove:hover{background:#ef4444;color:white}
+    .summary-card{background:white;border-radius:var(--r-lg);padding:24px;box-shadow:var(--shadow-sm);height:fit-content;position:sticky;top:90px}
+    .summary-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}
+    .summary-row:last-of-type{border:none}
+    .summary-total{font-size:22px;font-weight:900;color:var(--primary)}
+    @media(max-width:800px){.cart-layout{grid-template-columns:1fr}.summary-card{position:static}}
+  </style>
+</head>
+<body>
+<div class="toast-container" id="toastContainer"></div>
+<div class="loading-overlay" id="loadingOverlay" style="display:none"><div class="spinner"></div></div>
+
+<!-- TOPBAR -->
+<div class="topbar"><div class="topbar-inner">
+  <div class="topbar-contact"><span>📞 <span class="site-phone"></span></span></div>
+  <div class="topbar-links"><a href="index.html">الرئيسية</a><a href="admin/login.html">الإدارة</a></div>
+</div></div>
+
+<!-- HEADER -->
+<header class="header"><div class="header-inner">
+  <a href="index.html" class="logo">
+    <div class="logo-icon">🚘</div>
+    <div class="logo-text"><span class="main site-name">CAR STORE</span><span class="sub">معرض السيارات</span></div>
+  </a>
+  <nav class="nav">
+    <a href="index.html">الرئيسية</a>
+    <a href="cars.html">السيارات</a>
+    <a href="cars.html?featured=1">المميزة</a>
+  </nav>
+  <div class="header-search">
+    <span class="s-icon">🔍</span>
+    <input type="text" placeholder="ابحث عن سيارة..." oninput="onHeaderSearch(this.value)">
+    <div id="searchDropdown" class="search-dropdown"></div>
+  </div>
+  <div class="header-actions">
+    <a href="wishlist.html" class="icon-btn" title="المفضلة">♥</a>
+    <a href="cart.html" class="icon-btn active" style="position:relative">🛒<span class="badge-dot cart-count" style="display:none">0</span></a>
+    <button id="loginBtn" class="btn btn-primary btn-sm" onclick="openLoginModal()">تسجيل الدخول</button>
+    <div id="userMenu" style="display:none;align-items:center;gap:8px">
+      <a href="profile.html" class="btn btn-outline btn-sm">👤 <span id="userName"></span></a>
+      <button class="btn btn-sm" style="background:var(--bg-light);border:1px solid var(--border)" onclick="logout()">خروج</button>
+    </div>
+  </div>
+</div></header>
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb"><div class="bc-inner">
+  <a href="index.html">الرئيسية</a> <span>›</span> <span>سلة التسوق</span>
+</div></div>
+
+<!-- PAGE HEADER -->
+<div style="background:linear-gradient(135deg,var(--secondary),#1a252f);padding:28px 20px">
+  <div style="max-width:1100px;margin:auto">
+    <h1 style="color:white;font-size:28px;margin-bottom:4px">🛒 سلة التسوق</h1>
+    <p style="color:rgba(255,255,255,0.6);font-size:13px">مراجعة السيارات المختارة والمتابعة للطلب</p>
+  </div>
+</div>
+
+<div id="notLoggedIn" style="display:none;max-width:600px;margin:60px auto;text-align:center;padding:40px">
+  <div style="font-size:60px;margin-bottom:16px">🔒</div>
+  <h2 style="margin-bottom:8px">تسجيل الدخول مطلوب</h2>
+  <p style="color:var(--text-muted);margin-bottom:20px">يجب تسجيل الدخول لعرض سلة التسوق</p>
+  <button class="btn btn-primary" onclick="openLoginModal()">تسجيل الدخول</button>
+  <a href="cars.html" class="btn btn-outline" style="margin-right:10px">تصفّح السيارات</a>
+</div>
+
+<div class="cart-layout" id="cartLayout" style="display:none">
+  <div>
+    <div id="cartItems"></div>
+  </div>
+  <div>
+    <div class="summary-card">
+      <h3 style="margin-bottom:16px;font-size:16px">📋 ملخص السلة</h3>
+      <div id="summaryRows"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:14px 0;margin-top:4px">
+        <span style="font-size:15px;font-weight:700">الإجمالي</span>
+        <span class="summary-total" id="totalPrice">—</span>
+      </div>
+      <button class="btn btn-primary btn-block" style="margin-top:10px" onclick="orderAllCart()">✅ طلب جميع السيارات</button>
+      <a href="cars.html" class="btn btn-outline btn-block" style="margin-top:10px;text-align:center;display:block">🚗 متابعة التسوق</a>
+      <div style="margin-top:16px;font-size:11px;color:var(--text-muted);line-height:1.7;text-align:center">
+        🔒 بياناتك محمية وآمنة<br>يمكنك الاتصال بنا لأي استفسار
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ORDER MODAL -->
+<div class="modal-overlay" id="orderModal" style="display:none">
+  <div class="modal">
+    <div class="modal-header"><div class="modal-title">🚗 تأكيد الطلب</div><div class="modal-close" onclick="closeModal('orderModal')">✕</div></div>
+    <div class="modal-body">
+      <input type="hidden" id="orderCarId">
+      <div style="background:var(--bg-light);border-radius:var(--r-md);padding:16px;margin-bottom:20px">
+        <div style="font-size:13px;color:var(--text-muted)">السيارة</div>
+        <div id="orderCarName" style="font-size:17px;font-weight:700;margin-top:4px"></div>
+        <div id="orderCarPrice" style="font-size:20px;font-weight:700;color:var(--primary);margin-top:6px"></div>
+      </div>
+      <div class="form-group"><label class="form-label">نوع الطلب</label>
+        <select id="orderType" class="form-control"><option value="حجز">🔖 حجز</option><option value="شراء">💰 شراء</option></select></div>
+      <div class="form-group"><label class="form-label">رقم الهاتف <span class="req">*</span></label>
+        <input type="tel" id="orderPhone" class="form-control" placeholder="09xxxxxxxxx"></div>
+      <div class="form-group"><label class="form-label">ملاحظات</label>
+        <textarea id="orderNotes" class="form-control" placeholder="ملاحظات..."></textarea></div>
+    </div>
+    <div class="modal-footer">
+      <button id="submitOrderBtn" class="btn btn-primary" onclick="submitOrder()">✅ تأكيد</button>
+      <button class="btn btn-outline" onclick="closeModal('orderModal')">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<!-- LOGIN MODAL -->
+<div class="modal-overlay" id="loginModal" style="display:none">
+  <div class="modal" style="max-width:460px">
+    <div class="modal-header"><div class="modal-title">🔑 تسجيل الدخول</div><div class="modal-close" onclick="closeModal('loginModal')">✕</div></div>
+    <div class="modal-body">
+      <form data-action="login" onsubmit="handleLogin(event)">
+        <div class="form-group"><label class="form-label">البريد الإلكتروني</label><input name="email" type="email" class="form-control" required></div>
+        <div class="form-group"><label class="form-label">كلمة المرور</label><input name="password" type="password" class="form-control" required></div>
+        <button type="submit" class="btn btn-primary btn-block">دخول</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<footer style="background:var(--secondary);color:rgba(255,255,255,0.6);text-align:center;padding:20px;font-size:13px;margin-top:40px">
+  جميع الحقوق محفوظة © 2024 — معرض السيارات الوطني
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/axios@1.6.0/dist/axios.min.js"></script>
+<script src="js/app.js"></script>
+<script>
+  let cartItems = [];
+
+  async function loadCart() {
+    loading(true);
+    try {
+      const r = await http.get(`${API.orders}?action=cart_list`);
+      if (r.data.success) {
+        cartItems = r.data.data || [];
+        renderCart();
+      }
+    } catch(e) { toast('فشل تحميل السلة', 'error'); }
+    finally { loading(false); }
+  }
+
+  function renderCart() {
+    const el = document.getElementById('cartItems');
+    if (!cartItems.length) {
+      el.innerHTML = `
+        <div style="text-align:center;padding:60px 20px">
+          <div style="font-size:80px;margin-bottom:16px">🛒</div>
+          <h2 style="margin-bottom:8px;color:var(--text-dark)">السلة فارغة</h2>
+          <p style="color:var(--text-muted);margin-bottom:20px">لم تضف أي سيارات للسلة بعد</p>
+          <a href="cars.html" class="btn btn-primary">تصفّح السيارات</a>
+        </div>`;
+      document.getElementById('summaryRows').innerHTML = '';
+      document.getElementById('totalPrice').textContent = '—';
+      return;
+    }
+
+    el.innerHTML = cartItems.map(item => `
+      <div class="cart-item">
+        <div class="cart-img">
+          ${item.image_url ? `<img src="${item.image_url}" alt="${item.brand}">` : '🚗'}
+        </div>
+        <div class="cart-info">
+          <div class="cart-name">${item.brand} ${item.model} ${item.year}</div>
+          <div class="cart-specs">⛽ ${item.fuel_type} • ⚙️ ${item.transmission} • 📍 ${fNum(item.mileage)} كم</div>
+          <div class="cart-price">${fPrice(item.price)}</div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;align-items:center">
+          <a href="car-detail.html?id=${item.id}" class="btn btn-outline btn-sm">التفاصيل</a>
+          <button class="cart-remove" onclick="removeFromCart(${item.id})">🗑️ حذف</button>
+        </div>
+      </div>
+    `).join('');
+
+    // Summary
+    const total = cartItems.reduce((sum, c) => sum + parseFloat(c.price), 0);
+    document.getElementById('summaryRows').innerHTML = cartItems.map(item => `
+      <div class="summary-row">
+        <span style="color:var(--text-muted)">${item.brand} ${item.model}</span>
+        <span style="font-weight:600">${fPrice(item.price)}</span>
+      </div>
+    `).join('');
+    document.getElementById('totalPrice').textContent = fPrice(total);
+  }
+
+  async function removeFromCart(carId) {
+    try {
+      const r = await http.post(`${API.orders}?action=cart_remove`, { car_id: carId });
+      if (r.data.success) {
+        toast('تم الحذف من السلة', 'info');
+        cartItems = cartItems.filter(c => c.id != carId);
+        renderCart();
+        loadCartCount();
+      } else { toast(r.data.message, 'error'); }
+    } catch(e) { toast('فشل الحذف', 'error'); }
+  }
+
+  function orderAllCart() {
+    if (!cartItems.length) { toast('السلة فارغة', 'warning'); return; }
+    // Order first item for now (UX: show modal for first)
+    const c = cartItems[0];
+    quickOrder(c.id, `${c.brand} ${c.model}`, c.price);
+  }
+
+  document.addEventListener('DOMContentLoaded', async () => {
+    await checkAuth();
+    loadSettings();
+    if (!state.customer) {
+      document.getElementById('notLoggedIn').style.display = 'block';
+    } else {
+      document.getElementById('cartLayout').style.display = 'grid';
+      loadCart();
+    }
+  });
+</script>
+</body>
+</html>

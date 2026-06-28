@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الملف الشخصي — معرض السيارات الوطني</title>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&family=Bebas+Neue&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .profile-layout{display:grid;grid-template-columns:280px 1fr;gap:24px;max-width:1100px;margin:28px auto;padding:0 20px}
+    .profile-sidebar{background:white;border-radius:var(--r-lg);padding:24px;box-shadow:var(--shadow-sm);height:fit-content}
+    .avatar-box{width:90px;height:90px;background:linear-gradient(135deg,var(--primary),#2563eb);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:36px;margin:0 auto 16px;color:white;font-weight:700}
+    .profile-name{text-align:center;font-size:18px;font-weight:700;margin-bottom:4px}
+    .profile-email{text-align:center;font-size:13px;color:var(--text-muted);margin-bottom:20px}
+    .profile-nav a{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:var(--r-md);color:var(--text-dark);font-size:14px;text-decoration:none;margin-bottom:4px;transition:.2s}
+    .profile-nav a:hover{background:var(--bg-light)}
+    .profile-nav a.active{background:rgba(59,130,246,0.08);color:var(--primary);font-weight:600}
+    .profile-content{background:white;border-radius:var(--r-lg);padding:28px;box-shadow:var(--shadow-sm)}
+    .section-title{font-size:18px;font-weight:700;margin-bottom:20px;padding-bottom:14px;border-bottom:2px solid var(--bg-light)}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .stat-mini{background:var(--bg-light);border-radius:var(--r-md);padding:14px 18px;text-align:center}
+    .stat-mini .num{font-size:24px;font-weight:800;color:var(--primary)}
+    .stat-mini .lbl{font-size:12px;color:var(--text-muted);margin-top:2px}
+    @media(max-width:800px){.profile-layout{grid-template-columns:1fr}.form-row{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<div class="toast-container" id="toastContainer"></div>
+<div class="loading-overlay" id="loadingOverlay" style="display:none"><div class="spinner"></div></div>
+
+<!-- TOPBAR -->
+<div class="topbar"><div class="topbar-inner">
+  <div class="topbar-contact"><span>📞 <span class="site-phone"></span></span></div>
+  <div class="topbar-links"><a href="index.html">الرئيسية</a></div>
+</div></div>
+
+<!-- HEADER -->
+<header class="header"><div class="header-inner">
+  <a href="index.html" class="logo">
+    <div class="logo-icon">🚘</div>
+    <div class="logo-text"><span class="main site-name">CAR STORE</span><span class="sub">معرض السيارات</span></div>
+  </a>
+  <nav class="nav">
+    <a href="index.html">الرئيسية</a>
+    <a href="cars.html">السيارات</a>
+  </nav>
+  <div class="header-search">
+    <span class="s-icon">🔍</span>
+    <input type="text" placeholder="ابحث عن سيارة..." oninput="onHeaderSearch(this.value)">
+    <div id="searchDropdown" class="search-dropdown"></div>
+  </div>
+  <div class="header-actions">
+    <a href="wishlist.html" class="icon-btn" title="المفضلة">♥</a>
+    <a href="cart.html" class="icon-btn" style="position:relative">🛒<span class="badge-dot cart-count" style="display:none">0</span></a>
+    <button id="loginBtn" class="btn btn-primary btn-sm" onclick="openLoginModal()">تسجيل الدخول</button>
+    <div id="userMenu" style="display:none;align-items:center;gap:8px">
+      <a href="profile.html" class="btn btn-outline btn-sm">👤 <span id="userName"></span></a>
+      <button class="btn btn-sm" style="background:var(--bg-light);border:1px solid var(--border)" onclick="logout()">خروج</button>
+    </div>
+  </div>
+</div></header>
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb"><div class="bc-inner">
+  <a href="index.html">الرئيسية</a> <span>›</span> <span>الملف الشخصي</span>
+</div></div>
+
+<div id="notLoggedIn" style="display:none;text-align:center;padding:80px 20px">
+  <div style="font-size:70px;margin-bottom:16px">🔒</div>
+  <h2 style="margin-bottom:8px">تسجيل الدخول مطلوب</h2>
+  <p style="color:var(--text-muted);margin-bottom:20px">يجب تسجيل الدخول لعرض الملف الشخصي</p>
+  <button class="btn btn-primary" onclick="openLoginModal()">تسجيل الدخول</button>
+</div>
+
+<div class="profile-layout" id="profileLayout" style="display:none">
+  <!-- SIDEBAR -->
+  <div>
+    <div class="profile-sidebar">
+      <div class="avatar-box" id="avatarBox">👤</div>
+      <div class="profile-name" id="sidebarName">—</div>
+      <div class="profile-email" id="sidebarEmail">—</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:20px">
+        <div class="stat-mini"><div class="num" id="statOrders">0</div><div class="lbl">طلباتي</div></div>
+        <div class="stat-mini"><div class="num" id="statWish">0</div><div class="lbl">المفضلة</div></div>
+      </div>
+      <nav class="profile-nav">
+        <a href="#" class="active" onclick="showTab('edit',this)">✏️ تعديل البيانات</a>
+        <a href="my-orders.html">📋 طلباتي</a>
+        <a href="wishlist.html">❤️ المفضلة</a>
+        <a href="cart.html">🛒 السلة</a>
+        <a href="#" onclick="logout()" style="color:#ef4444;margin-top:8px">🚪 تسجيل الخروج</a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div>
+    <div class="profile-content" id="editTab">
+      <h3 class="section-title">✏️ تعديل البيانات الشخصية</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">الاسم الكامل <span class="req">*</span></label>
+          <input type="text" id="editName" class="form-control" placeholder="الاسم الكامل">
+        </div>
+        <div class="form-group">
+          <label class="form-label">رقم الهاتف</label>
+          <input type="tel" id="editPhone" class="form-control" placeholder="09xxxxxxxxx">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">المدينة</label>
+          <input type="text" id="editCity" class="form-control" placeholder="الخرطوم">
+        </div>
+        <div class="form-group">
+          <label class="form-label">الولاية</label>
+          <input type="text" id="editState" class="form-control" placeholder="الخرطوم">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">العنوان</label>
+        <textarea id="editAddress" class="form-control" placeholder="العنوان التفصيلي" rows="2"></textarea>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:8px">
+        <button class="btn btn-primary" onclick="saveProfile()">💾 حفظ التغييرات</button>
+        <button class="btn btn-outline" onclick="loadProfile()">↩️ إلغاء</button>
+      </div>
+
+      <div style="margin-top:28px;padding-top:24px;border-top:2px solid var(--bg-light)">
+        <h4 style="font-size:15px;margin-bottom:14px;color:var(--text-dark)">📧 معلومات الحساب</h4>
+        <div style="background:var(--bg-light);border-radius:var(--r-md);padding:14px;font-size:13px">
+          <div style="margin-bottom:8px"><span style="color:var(--text-muted)">البريد الإلكتروني:</span> <strong id="showEmail">—</strong></div>
+          <div style="margin-bottom:8px"><span style="color:var(--text-muted)">تاريخ الانضمام:</span> <strong id="showJoined">—</strong></div>
+          <div><span style="color:var(--text-muted)">حالة الحساب:</span> <span style="color:#22c55e;font-weight:700">✅ مفعّل</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LOGIN MODAL -->
+<div class="modal-overlay" id="loginModal" style="display:none">
+  <div class="modal" style="max-width:460px">
+    <div class="modal-header"><div class="modal-title">🔑 تسجيل الدخول</div><div class="modal-close" onclick="closeModal('loginModal')">✕</div></div>
+    <div class="modal-body">
+      <form data-action="login" onsubmit="handleLogin(event)">
+        <div class="form-group"><label class="form-label">البريد الإلكتروني</label><input name="email" type="email" class="form-control" required></div>
+        <div class="form-group"><label class="form-label">كلمة المرور</label><input name="password" type="password" class="form-control" required></div>
+        <button type="submit" class="btn btn-primary btn-block">دخول</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<footer style="background:var(--secondary);color:rgba(255,255,255,0.6);text-align:center;padding:20px;font-size:13px;margin-top:40px">
+  جميع الحقوق محفوظة © 2024 — معرض السيارات الوطني
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/axios@1.6.0/dist/axios.min.js"></script>
+<script src="js/app.js"></script>
+<script>
+  let profile = null;
+
+  async function loadProfile() {
+    loading(true);
+    try {
+      const r = await http.get(API.auth, { params: { action: 'profile' } });
+      if (r.data.success) {
+        profile = r.data.data;
+        renderProfile();
+      }
+    } catch(e) { toast('فشل تحميل البيانات', 'error'); }
+    finally { loading(false); }
+  }
+
+  function renderProfile() {
+    const c = profile.customer;
+    const initials = (c.full_name || '').split(' ').map(w => w[0]).join('').slice(0,2).toUpperCase();
+    document.getElementById('avatarBox').textContent = initials || '👤';
+    document.getElementById('sidebarName').textContent = c.full_name || '—';
+    document.getElementById('sidebarEmail').textContent = c.email || '—';
+    document.getElementById('statOrders').textContent = (profile.orders || []).length;
+
+    document.getElementById('editName').value = c.full_name || '';
+    document.getElementById('editPhone').value = c.phone || '';
+    document.getElementById('editCity').value = c.city || '';
+    document.getElementById('editState').value = c.state || '';
+    document.getElementById('editAddress').value = c.address || '';
+    document.getElementById('showEmail').textContent = c.email || '—';
+    document.getElementById('showJoined').textContent = fDate(c.created_at);
+  }
+
+  async function saveProfile() {
+    const data = {
+      full_name: document.getElementById('editName').value.trim(),
+      phone: document.getElementById('editPhone').value.trim(),
+      city: document.getElementById('editCity').value.trim(),
+      state: document.getElementById('editState').value.trim(),
+      address: document.getElementById('editAddress').value.trim(),
+    };
+    if (!data.full_name) { toast('الاسم مطلوب', 'warning'); return; }
+    try {
+      const r = await http.post(`${API.auth}?action=update`, data);
+      if (r.data.success) {
+        toast('تم حفظ البيانات بنجاح ✅', 'success');
+        state.customer = { ...state.customer, ...data };
+        loadProfile();
+      } else { toast(r.data.message, 'error'); }
+    } catch(e) { toast('فشل الحفظ', 'error'); }
+  }
+
+  function showTab(tab, link) {
+    document.querySelectorAll('.profile-nav a').forEach(a => a.classList.remove('active'));
+    if (link) link.classList.add('active');
+  }
+
+  document.addEventListener('DOMContentLoaded', async () => {
+    await checkAuth();
+    loadSettings();
+    if (!state.customer) {
+      document.getElementById('notLoggedIn').style.display = 'block';
+    } else {
+      document.getElementById('profileLayout').style.display = 'grid';
+      loadProfile();
+      // Load wishlist count
+      http.get(`${API.orders}?action=wish_list`).then(r => {
+        if (r.data.success) document.getElementById('statWish').textContent = (r.data.data||[]).length;
+      }).catch(()=>{});
+    }
+  });
+</script>
+</body>
+</html>

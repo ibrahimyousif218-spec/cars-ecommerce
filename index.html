@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>معرض السيارات الوطني — الرئيسية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&family=Bebas+Neue&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="toast-container" id="toastContainer"></div>
+<div class="loading-overlay" id="loadingOverlay" style="display:none">
+  <div class="spinner"></div><p style="color:var(--text-med)">جارٍ التحميل...</p>
+</div>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="topbar-contact">
+      <span>📞 <span class="site-phone">+249-123-456-789</span></span>
+      <span>✉️ <span class="site-email">info@carsstore.com</span></span>
+    </div>
+    <div class="topbar-links">
+      <a href="#">من نحن</a><a href="#">تواصل معنا</a><a href="admin/login.html">لوحة الإدارة</a>
+    </div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-inner">
+    <a href="index.html" class="logo">
+      <div class="logo-icon">🚘</div>
+      <div class="logo-text">
+        <span class="main site-name">CAR STORE</span>
+        <span class="sub">معرض السيارات الوطني</span>
+      </div>
+    </a>
+    <nav class="nav">
+      <a href="index.html" class="active">الرئيسية</a>
+      <a href="cars.html">السيارات</a>
+      <a href="cars.html?featured=1">المميزة</a>
+      <a href="about.html">من نحن</a>
+      <a href="contact.html">تواصل معنا</a>
+    </nav>
+    <div class="header-search">
+      <span class="s-icon">🔍</span>
+      <input type="text" placeholder="ابحث عن سيارة..." oninput="onHeaderSearch(this.value)" onfocus="this.parentElement.querySelector('#searchDropdown').classList.add('show')">
+      <div id="searchDropdown" class="search-dropdown"></div>
+    </div>
+    <div class="header-actions">
+      <a href="wishlist.html" class="icon-btn" title="المفضلة">♥</a>
+      <a href="cart.html" class="icon-btn" title="السلة" style="position:relative">
+        🛒<span class="badge-dot cart-count" style="display:none">0</span>
+      </a>
+      <button id="loginBtn" class="btn btn-primary btn-sm" onclick="openLoginModal()">تسجيل الدخول</button>
+      <div id="userMenu" style="display:none;align-items:center;gap:8px">
+        <a href="profile.html" class="btn btn-outline btn-sm">👤 <span id="userName"></span></a>
+        <button class="btn btn-sm" style="background:var(--bg-light);border:1px solid var(--border)" onclick="logout()">خروج</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-content">
+      <span class="hero-tag">🏆 الوجهة الأولى للسيارات</span>
+      <h1>اكتشف <span>سيارتك</span><br>المثالية</h1>
+      <p>أوسع تشكيلة من السيارات الفاخرة والاقتصادية بأفضل الأسعار — احجز الآن وخذ سيارة أحلامك</p>
+      <div class="hero-actions">
+        <a href="cars.html" class="btn btn-primary btn-lg">تصفّح السيارات</a>
+        <a href="#featured" class="btn btn-light btn-lg">السيارات المميزة ⭐</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><span class="num" id="statCars">0</span><span class="lbl">سيارة متاحة</span></div>
+        <div class="hero-stat"><span class="num" id="statBrands">0</span><span class="lbl">ماركة عالمية</span></div>
+        <div class="hero-stat"><span class="num" id="statOrders">0</span><span class="lbl">صفقة مكتملة</span></div>
+      </div>
+    </div>
+    <div class="hero-img-wrap">
+      <div style="font-size:180px;line-height:1">🚗</div>
+      <div class="hero-float f1">⭐ أفضل الأسعار</div>
+      <div class="hero-float f2">🔒 ضمان الجودة</div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat-item"><span class="stat-num" id="statCars2">0</span><div class="stat-lbl">سيارة في المعرض</div></div>
+    <div class="stat-item"><span class="stat-num" id="statBrands2">0</span><div class="stat-lbl">ماركة عالمية</div></div>
+    <div class="stat-item"><span class="stat-num" id="statOrders2">0</span><div class="stat-lbl">طلب مكتمل</div></div>
+    <div class="stat-item"><span class="stat-num" id="statCustomers">0</span><div class="stat-lbl">عميل سعيد</div></div>
+  </div>
+</div>
+
+<!-- FEATURED CARS -->
+<section class="section" id="featured">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-title">
+        <h2>⭐ السيارات المميزة</h2>
+        <p>أفضل اختياراتنا من السيارات الفاخرة والمميزة</p>
+      </div>
+      <a href="cars.html?featured=1" class="view-all">عرض الكل ←</a>
+    </div>
+    <div class="cars-grid" id="featuredGrid">
+      <div class="empty"><div class="ei">🔄</div><h3>جارٍ التحميل...</h3></div>
+    </div>
+  </div>
+</section>
+
+<!-- BRANDS STRIP -->
+<div style="background:white;padding:36px 20px;border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+  <div style="max-width:1200px;margin:auto">
+    <h3 style="text-align:center;font-size:18px;color:var(--text-light);margin-bottom:24px">ماركات السيارات المتاحة</h3>
+    <div id="brandsBadges" style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center"></div>
+  </div>
+</div>
+
+<!-- WHY US -->
+<section class="section" style="background:var(--bg-light)">
+  <div class="section-inner">
+    <div class="section-header" style="justify-content:center"><div class="section-title" style="text-align:center">
+      <h2>لماذا تختارنا؟</h2><p>نقدم لك تجربة شراء متكاملة وآمنة</p>
+    </div></div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:24px">
+      <div style="background:white;border-radius:var(--r-lg);padding:28px;text-align:center;box-shadow:var(--shadow-sm)">
+        <div style="font-size:40px;margin-bottom:12px">🔒</div>
+        <h4 style="margin-bottom:8px;font-size:16px">ضمان الجودة</h4>
+        <p style="font-size:13px;color:var(--text-light);line-height:1.7">جميع سياراتنا مفحوصة ومضمونة قبل العرض</p>
+      </div>
+      <div style="background:white;border-radius:var(--r-lg);padding:28px;text-align:center;box-shadow:var(--shadow-sm)">
+        <div style="font-size:40px;margin-bottom:12px">💰</div>
+        <h4 style="margin-bottom:8px;font-size:16px">أفضل الأسعار</h4>
+        <p style="font-size:13px;color:var(--text-light);line-height:1.7">أسعار تنافسية وخيارات تمويل مرنة</p>
+      </div>
+      <div style="background:white;border-radius:var(--r-lg);padding:28px;text-align:center;box-shadow:var(--shadow-sm)">
+        <div style="font-size:40px;margin-bottom:12px">⚡</div>
+        <h4 style="margin-bottom:8px;font-size:16px">حجز سريع</h4>
+        <p style="font-size:13px;color:var(--text-light);line-height:1.7">احجز سيارتك في دقائق من أي مكان</p>
+      </div>
+      <div style="background:white;border-radius:var(--r-lg);padding:28px;text-align:center;box-shadow:var(--shadow-sm)">
+        <div style="font-size:40px;margin-bottom:12px">🎯</div>
+        <h4 style="margin-bottom:8px;font-size:16px">دعم متواصل</h4>
+        <p style="font-size:13px;color:var(--text-light);line-height:1.7">فريق دعم متخصص على مدار الساعة</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div>
+      <div class="footer-logo"><div class="fi">🚘</div><span style="font-weight:700;font-size:18px;color:white" class="site-name">معرض السيارات الوطني</span></div>
+      <p style="font-size:13px;line-height:1.8;max-width:280px">وجهتك الأولى لشراء وحجز أفضل السيارات بأسعار منافسة وضمان جودة شامل.</p>
+      <div style="margin-top:16px;display:flex;gap:10px">
+        <a href="#" style="width:36px;height:36px;background:rgba(255,255,255,0.1);border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-size:16px">f</a>
+        <a href="#" style="width:36px;height:36px;background:rgba(255,255,255,0.1);border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-size:16px">t</a>
+        <a href="#" style="width:36px;height:36px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-size:16px">W</a>
+      </div>
+    </div>
+    <div>
+      <h4>روابط سريعة</h4>
+      <ul>
+        <li><a href="index.html">🏠 الرئيسية</a></li>
+        <li><a href="cars.html">🚗 السيارات</a></li>
+        <li><a href="cars.html?featured=1">⭐ المميزة</a></li>
+        <li><a href="profile.html">👤 حسابي</a></li>
+        <li><a href="wishlist.html">❤️ المفضلة</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>الماركات</h4>
+      <ul id="footerBrands"></ul>
+    </div>
+    <div>
+      <h4>تواصل معنا</h4>
+      <ul>
+        <li><a href="#">📞 <span class="site-phone"></span></a></li>
+        <li><a href="#">✉️ <span class="site-email"></span></a></li>
+        <li><a href="#">📍 الخرطوم، السودان</a></li>
+        <li><a href="#">🕐 السبت — الخميس: 8ص — 8م</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">جميع الحقوق محفوظة © 2024 — معرض السيارات الوطني</div>
+</footer>
+
+<!-- ORDER MODAL -->
+<div class="modal-overlay" id="orderModal" style="display:none">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">🚗 طلب حجز / شراء</div>
+      <div class="modal-close" onclick="closeModal('orderModal')">✕</div>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="orderCarId">
+      <div style="background:var(--bg-light);border-radius:var(--r-md);padding:16px;margin-bottom:20px">
+        <div style="font-size:13px;color:var(--text-muted)">السيارة المختارة</div>
+        <div id="orderCarName" style="font-size:17px;font-weight:700;color:var(--text-dark);margin-top:4px"></div>
+        <div id="orderCarPrice" style="font-size:20px;font-weight:700;color:var(--primary);margin-top:6px"></div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">نوع الطلب <span class="req">*</span></label>
+        <select id="orderType" class="form-control">
+          <option value="حجز">🔖 حجز (عربون 10%)</option>
+          <option value="شراء">💰 شراء مباشر</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">رقم الهاتف <span class="req">*</span></label>
+        <input type="tel" id="orderPhone" class="form-control" placeholder="09xxxxxxxxx">
+      </div>
+      <div class="form-group">
+        <label class="form-label">ملاحظات</label>
+        <textarea id="orderNotes" class="form-control" placeholder="أي ملاحظات إضافية..."></textarea>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button id="submitOrderBtn" class="btn btn-primary" onclick="submitOrder()">✅ تأكيد الطلب</button>
+      <button class="btn btn-outline" onclick="closeModal('orderModal')">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<!-- LOGIN MODAL -->
+<div class="modal-overlay" id="loginModal" style="display:none">
+  <div class="modal" style="max-width:460px">
+    <div class="modal-header">
+      <div class="modal-title">🔑 تسجيل الدخول</div>
+      <div class="modal-close" onclick="closeModal('loginModal')">✕</div>
+    </div>
+    <div class="modal-body">
+      <form data-action="login" onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label class="form-label">البريد الإلكتروني</label>
+          <input name="email" type="email" class="form-control" placeholder="example@email.com" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">كلمة المرور</label>
+          <input name="password" type="password" class="form-control" placeholder="••••••••" required>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">تسجيل الدخول</button>
+      </form>
+      <div style="text-align:center;margin-top:16px;font-size:14px;color:var(--text-muted)">
+        ليس لديك حساب؟ <a href="#" onclick="closeModal('loginModal');openRegisterModal()" style="color:var(--primary);font-weight:600">إنشاء حساب</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- REGISTER MODAL -->
+<div class="modal-overlay" id="registerModal" style="display:none">
+  <div class="modal" style="max-width:460px">
+    <div class="modal-header">
+      <div class="modal-title">📝 إنشاء حساب جديد</div>
+      <div class="modal-close" onclick="closeModal('registerModal')">✕</div>
+    </div>
+    <div class="modal-body">
+      <form data-action="register" onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label class="form-label">الاسم الكامل <span class="req">*</span></label>
+          <input name="full_name" type="text" class="form-control" placeholder="أحمد محمد علي" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">البريد الإلكتروني <span class="req">*</span></label>
+          <input name="email" type="email" class="form-control" placeholder="example@email.com" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">رقم الهاتف</label>
+          <input name="phone" type="tel" class="form-control" placeholder="09xxxxxxxxx">
+        </div>
+        <div class="form-group">
+          <label class="form-label">كلمة المرور <span class="req">*</span></label>
+          <input name="password" type="password" class="form-control" placeholder="6 أحرف على الأقل" required>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">إنشاء الحساب</button>
+      </form>
+      <div style="text-align:center;margin-top:16px;font-size:14px;color:var(--text-muted)">
+        لديك حساب؟ <a href="#" onclick="closeModal('registerModal');openLoginModal()" style="color:var(--primary);font-weight:600">تسجيل الدخول</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/axios@1.6.0/dist/axios.min.js"></script>
+<script src="js/app.js"></script>
+<script>
+  function openRegisterModal() { document.getElementById('registerModal').style.display='flex'; }
+
+  document.addEventListener('DOMContentLoaded', async () => {
+    await checkAuth();
+    loadSettings();
+    loadStats().then(() => {
+      // mirror stats to hero
+      const m = { statCars2:'statCars', statBrands2:'statBrands', statOrders2:'statOrders' };
+      for (const [from, to] of Object.entries(m)) {
+        const f=document.getElementById(from), t=document.getElementById(to);
+        if(f&&t) f.textContent=t.textContent;
+      }
+    });
+    loadFeatured();
+    // Load brands strip
+    try {
+      const r = await http.get(API.cars, { params: { action: 'brands' } });
+      if (r.data.success) {
+        const bb = document.getElementById('brandsBadges');
+        const fb = document.getElementById('footerBrands');
+        if (bb) bb.innerHTML = r.data.data.map(b =>
+          `<a href="cars.html?brand=${encodeURIComponent(b.brand)}" style="padding:8px 18px;background:var(--bg-light);border:1px solid var(--border);border-radius:20px;font-size:13px;font-weight:600;color:var(--text-dark);transition:all .2s" onmouseover="this.style.background='var(--primary)';this.style.color='white'" onmouseout="this.style.background='var(--bg-light)';this.style.color='var(--text-dark)'">${b.brand} (${b.cnt})</a>`
+        ).join('');
+        if (fb) fb.innerHTML = r.data.data.slice(0,5).map(b =>
+          `<li><a href="cars.html?brand=${encodeURIComponent(b.brand)}">🚘 ${b.brand}</a></li>`
+        ).join('');
+      }
+    } catch(e) {}
+  });
+</script>
+</body>
+</html>

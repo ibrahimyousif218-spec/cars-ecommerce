@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>طلباتي — معرض السيارات الوطني</title>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&family=Bebas+Neue&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .orders-wrap{max-width:1000px;margin:28px auto;padding:0 20px}
+    .order-card{background:white;border-radius:var(--r-lg);padding:20px;box-shadow:var(--shadow-sm);margin-bottom:16px;border-right:4px solid var(--border);transition:.2s}
+    .order-card.status-انتظار{border-right-color:#f59e0b}
+    .order-card.status-مؤكد{border-right-color:#22c55e}
+    .order-card.status-ملغي{border-right-color:#ef4444}
+    .order-card.status-مكتمل{border-right-color:#3b82f6}
+    .order-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+    .order-num{font-size:13px;font-weight:700;color:var(--text-muted)}
+    .order-status{padding:4px 12px;border-radius:20px;font-size:12px;font-weight:700}
+    .s-انتظار{background:#fff8e1;color:#b45309;border:1px solid #fde68a}
+    .s-مؤكد{background:#dcfce7;color:#15803d;border:1px solid #86efac}
+    .s-ملغي{background:#fee2e2;color:#b91c1c;border:1px solid #fca5a5}
+    .s-مكتمل{background:#dbeafe;color:#1d4ed8;border:1px solid #93c5fd}
+    .order-car{display:flex;gap:14px;align-items:center}
+    .order-car-img{width:90px;height:65px;border-radius:var(--r-md);background:var(--bg-light);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:28px;overflow:hidden}
+    .order-car-img img{width:100%;height:100%;object-fit:cover}
+    .order-meta{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px solid var(--border);font-size:12px;color:var(--text-muted)}
+    .order-meta span{display:flex;align-items:center;gap:4px}
+    .filter-tabs{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}
+    .tab-btn{padding:8px 16px;border-radius:20px;font-family:Tajawal;font-size:13px;font-weight:600;cursor:pointer;border:1px solid var(--border);background:white;color:var(--text-dark);transition:.2s}
+    .tab-btn.active,.tab-btn:hover{background:var(--primary);color:white;border-color:var(--primary)}
+  </style>
+</head>
+<body>
+<div class="toast-container" id="toastContainer"></div>
+<div class="loading-overlay" id="loadingOverlay" style="display:none"><div class="spinner"></div></div>
+
+<!-- TOPBAR -->
+<div class="topbar"><div class="topbar-inner">
+  <div class="topbar-contact"><span>📞 <span class="site-phone"></span></span></div>
+  <div class="topbar-links"><a href="index.html">الرئيسية</a></div>
+</div></div>
+
+<!-- HEADER -->
+<header class="header"><div class="header-inner">
+  <a href="index.html" class="logo">
+    <div class="logo-icon">🚘</div>
+    <div class="logo-text"><span class="main site-name">CAR STORE</span><span class="sub">معرض السيارات</span></div>
+  </a>
+  <nav class="nav">
+    <a href="index.html">الرئيسية</a>
+    <a href="cars.html">السيارات</a>
+    <a href="profile.html">حسابي</a>
+  </nav>
+  <div class="header-search">
+    <span class="s-icon">🔍</span>
+    <input type="text" placeholder="ابحث عن سيارة..." oninput="onHeaderSearch(this.value)">
+    <div id="searchDropdown" class="search-dropdown"></div>
+  </div>
+  <div class="header-actions">
+    <a href="wishlist.html" class="icon-btn" title="المفضلة">♥</a>
+    <a href="cart.html" class="icon-btn" style="position:relative">🛒<span class="badge-dot cart-count" style="display:none">0</span></a>
+    <button id="loginBtn" class="btn btn-primary btn-sm" onclick="openLoginModal()">تسجيل الدخول</button>
+    <div id="userMenu" style="display:none;align-items:center;gap:8px">
+      <a href="profile.html" class="btn btn-outline btn-sm">👤 <span id="userName"></span></a>
+      <button class="btn btn-sm" style="background:var(--bg-light);border:1px solid var(--border)" onclick="logout()">خروج</button>
+    </div>
+  </div>
+</div></header>
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb"><div class="bc-inner">
+  <a href="index.html">الرئيسية</a> <span>›</span>
+  <a href="profile.html">حسابي</a> <span>›</span>
+  <span>طلباتي</span>
+</div></div>
+
+<!-- PAGE HEADER -->
+<div style="background:linear-gradient(135deg,#1e3a5f,#2d5986);padding:28px 20px">
+  <div style="max-width:1000px;margin:auto">
+    <h1 style="color:white;font-size:28px;margin-bottom:4px">📋 طلباتي</h1>
+    <p style="color:rgba(255,255,255,0.6);font-size:13px">تتبع جميع طلبات الحجز والشراء</p>
+  </div>
+</div>
+
+<div id="notLoggedIn" style="display:none;text-align:center;padding:80px 20px">
+  <div style="font-size:70px;margin-bottom:16px">🔒</div>
+  <h2 style="margin-bottom:8px">تسجيل الدخول مطلوب</h2>
+  <p style="color:var(--text-muted);margin-bottom:20px">يجب تسجيل الدخول لعرض طلباتك</p>
+  <button class="btn btn-primary" onclick="openLoginModal()">تسجيل الدخول</button>
+</div>
+
+<div class="orders-wrap" id="ordersWrap" style="display:none">
+  <!-- FILTER TABS -->
+  <div class="filter-tabs">
+    <button class="tab-btn active" onclick="filterOrders('',this)">الكل <span id="countAll" style="opacity:0.7"></span></button>
+    <button class="tab-btn" onclick="filterOrders('انتظار',this)">⏳ قيد الانتظار</button>
+    <button class="tab-btn" onclick="filterOrders('مؤكد',this)">✅ مؤكدة</button>
+    <button class="tab-btn" onclick="filterOrders('مكتمل',this)">🏁 مكتملة</button>
+    <button class="tab-btn" onclick="filterOrders('ملغي',this)">❌ ملغية</button>
+  </div>
+
+  <div id="ordersList"></div>
+</div>
+
+<!-- LOGIN MODAL -->
+<div class="modal-overlay" id="loginModal" style="display:none">
+  <div class="modal" style="max-width:460px">
+    <div class="modal-header"><div class="modal-title">🔑 تسجيل الدخول</div><div class="modal-close" onclick="closeModal('loginModal')">✕</div></div>
+    <div class="modal-body">
+      <form data-action="login" onsubmit="handleLogin(event)">
+        <div class="form-group"><label class="form-label">البريد الإلكتروني</label><input name="email" type="email" class="form-control" required></div>
+        <div class="form-group"><label class="form-label">كلمة المرور</label><input name="password" type="password" class="form-control" required></div>
+        <button type="submit" class="btn btn-primary btn-block">دخول</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<footer style="background:var(--secondary);color:rgba(255,255,255,0.6);text-align:center;padding:20px;font-size:13px;margin-top:40px">
+  جميع الحقوق محفوظة © 2024 — معرض السيارات الوطني
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/axios@1.6.0/dist/axios.min.js"></script>
+<script src="js/app.js"></script>
+<script>
+  let allOrders = [];
+  let currentFilter = '';
+
+  async function loadOrders() {
+    loading(true);
+    try {
+      const r = await http.get(`${API.orders}?action=my_orders`);
+      if (r.data.success) {
+        allOrders = r.data.data || [];
+        document.getElementById('countAll').textContent = `(${allOrders.length})`;
+        renderOrders();
+      }
+    } catch(e) { toast('فشل تحميل الطلبات', 'error'); }
+    finally { loading(false); }
+  }
+
+  function filterOrders(status, btn) {
+    currentFilter = status;
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    renderOrders();
+  }
+
+  function orderTypeIcon(type) {
+    return type === 'حجز' ? '🔖' : '💰';
+  }
+
+  function renderOrders() {
+    const list = document.getElementById('ordersList');
+    const filtered = currentFilter ? allOrders.filter(o => o.status === currentFilter) : allOrders;
+
+    if (!filtered.length) {
+      list.innerHTML = `
+        <div style="text-align:center;padding:60px 20px">
+          <div style="font-size:70px;margin-bottom:16px">📋</div>
+          <h3 style="color:var(--text-dark);margin-bottom:8px">${currentFilter ? 'لا توجد طلبات بهذه الحالة' : 'لا توجد طلبات بعد'}</h3>
+          <p style="color:var(--text-muted);margin-bottom:20px">ابدأ بتصفح السيارات واحجز سيارتك الآن</p>
+          <a href="cars.html" class="btn btn-primary">تصفّح السيارات</a>
+        </div>`;
+      return;
+    }
+
+    list.innerHTML = filtered.map(order => `
+      <div class="order-card status-${order.status}">
+        <div class="order-header">
+          <div>
+            <div class="order-num">رقم الطلب: ${order.order_number || '#' + order.id}</div>
+            <div style="font-size:12px;color:var(--text-muted);margin-top:2px">${fDate(order.created_at)}</div>
+          </div>
+          <span class="order-status s-${order.status}">${order.status}</span>
+        </div>
+        <div class="order-car">
+          <div class="order-car-img">
+            ${order.image_url ? `<img src="${order.image_url}" alt="${order.brand}">` : '🚗'}
+          </div>
+          <div style="flex:1">
+            <div style="font-size:16px;font-weight:700;margin-bottom:4px">${order.brand || '—'} ${order.model || ''} ${order.year || ''}</div>
+            <div style="font-size:18px;font-weight:900;color:var(--primary)">${fPrice(order.price || 0)}</div>
+          </div>
+          <a href="car-detail.html?id=${order.car_id}" class="btn btn-outline btn-sm">عرض السيارة</a>
+        </div>
+        <div class="order-meta">
+          <span>${orderTypeIcon(order.order_type)} ${order.order_type}</span>
+          <span>📞 ${order.phone || '—'}</span>
+          ${order.notes ? `<span>📝 ${order.notes}</span>` : ''}
+          ${order.admin_notes ? `<span style="color:var(--primary)">💬 ملاحظة الإدارة: ${order.admin_notes}</span>` : ''}
+        </div>
+      </div>
+    `).join('');
+  }
+
+  document.addEventListener('DOMContentLoaded', async () => {
+    await checkAuth();
+    loadSettings();
+    if (!state.customer) {
+      document.getElementById('notLoggedIn').style.display = 'block';
+    } else {
+      document.getElementById('ordersWrap').style.display = 'block';
+      loadOrders();
+    }
+  });
+</script>
+</body>
+</html>

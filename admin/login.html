@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>دخول المدير — معرض السيارات</title>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&family=Bebas+Neue&display=swap" rel="stylesheet">
+  <style>
+    :root{--primary:#c0392b;--gold:#f39c12;--dark:#2c3e50;--font:'Tajawal',sans-serif}
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:var(--font);background:linear-gradient(135deg,var(--dark) 0%,#1a252f 60%,#c0392b 100%);min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;direction:rtl}
+    .bg-pattern{position:fixed;inset:0;background-image:radial-gradient(rgba(255,255,255,0.05) 1px,transparent 1px);background-size:30px 30px;pointer-events:none}
+    .cars-anim{position:fixed;bottom:0;left:0;right:0;height:80px;overflow:hidden;opacity:0.15;pointer-events:none}
+    .car-emoji{position:absolute;font-size:28px;bottom:16px;animation:drive linear infinite}
+    @keyframes drive{from{right:-60px}to{right:110%}}
+    .container{position:relative;z-index:10;width:100%;max-width:440px;padding:20px}
+    .brand{text-align:center;margin-bottom:32px}
+    .brand-icon{width:76px;height:76px;background:linear-gradient(135deg,var(--primary),#96281b);border-radius:18px;display:inline-flex;align-items:center;justify-content:center;font-size:34px;margin-bottom:14px;box-shadow:0 0 40px rgba(192,57,43,0.4)}
+    .brand-name{font-family:'Bebas Neue';font-size:38px;color:var(--gold);letter-spacing:3px;display:block}
+    .brand-sub{font-size:14px;color:rgba(255,255,255,0.6);margin-top:4px}
+    .card{background:white;border-radius:24px;padding:36px;box-shadow:0 24px 60px rgba(0,0,0,0.4)}
+    .card h2{font-size:22px;font-weight:700;color:var(--dark);margin-bottom:6px}
+    .card p{font-size:14px;color:#888;margin-bottom:28px}
+    .form-group{margin-bottom:18px}
+    .form-label{display:block;font-size:13px;font-weight:600;color:#555;margin-bottom:7px}
+    .input-wrap{position:relative}
+    .input-icon{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:18px;pointer-events:none}
+    .form-control{width:100%;background:#f8f9fa;border:1px solid #e0e0e0;border-radius:12px;padding:13px 44px 13px 14px;font-family:var(--font);font-size:15px;color:#1a1a2e;outline:none;transition:.25s;direction:rtl}
+    .form-control:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(192,57,43,0.12);background:white}
+    .eye-btn{position:absolute;left:14px;top:50%;transform:translateY(-50%);cursor:pointer;font-size:18px;color:#aaa;transition:color .2s}
+    .eye-btn:hover{color:var(--primary)}
+    .btn-login{width:100%;background:linear-gradient(135deg,var(--primary),#96281b);color:white;border:none;border-radius:12px;padding:15px;font-family:var(--font);font-size:16px;font-weight:700;cursor:pointer;margin-top:8px;box-shadow:0 6px 20px rgba(192,57,43,0.35);transition:.25s}
+    .btn-login:hover{transform:translateY(-1px);box-shadow:0 8px 28px rgba(192,57,43,0.45)}
+    .btn-login:disabled{opacity:.6;cursor:not-allowed;transform:none}
+    .hint{margin-top:20px;padding:14px;background:#fff9e6;border:1px solid #fdebd0;border-radius:10px;text-align:center}
+    .hint p{font-size:12px;color:#888;margin-bottom:3px}
+    .hint code{background:#fef3cd;color:#d35400;padding:2px 8px;border-radius:6px;font-size:13px}
+    .store-link{text-align:center;margin-top:16px;font-size:13px;color:rgba(255,255,255,0.7)}
+    .store-link a{color:var(--gold);font-weight:600}
+    .toast-box{position:fixed;top:24px;right:24px;z-index:9999;display:flex;flex-direction:column;gap:8px}
+    .toast{background:white;border:1px solid #e0e0e0;border-radius:12px;padding:12px 16px;display:flex;align-items:center;gap:10px;min-width:260px;box-shadow:0 10px 30px rgba(0,0,0,.2);animation:tin .3s ease}
+    @keyframes tin{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:translateX(0)}}
+    .toast.s{border-right:4px solid #27ae60}.toast.e{border-right:4px solid var(--primary)}
+  </style>
+</head>
+<body>
+<div class="bg-pattern"></div>
+<div class="cars-anim">
+  <span class="car-emoji" style="animation-duration:18s;animation-delay:0s;bottom:20px">🚗</span>
+  <span class="car-emoji" style="animation-duration:23s;animation-delay:-9s;font-size:22px">🚙</span>
+  <span class="car-emoji" style="animation-duration:14s;animation-delay:-5s;font-size:20px">🏎️</span>
+</div>
+<div class="toast-box" id="toastBox"></div>
+
+<div class="container">
+  <div class="brand">
+    <div class="brand-icon">🚘</div>
+    <span class="brand-name">CAR STORE</span>
+    <p class="brand-sub">لوحة تحكم المدير</p>
+  </div>
+
+  <div class="card">
+    <h2>مرحباً بعودتك 👋</h2>
+    <p>قم بتسجيل الدخول للوصول إلى لوحة التحكم</p>
+
+    <form id="loginForm" data-action="login" onsubmit="doLogin(event)">
+      <div class="form-group">
+        <label class="form-label">اسم المستخدم أو البريد</label>
+        <div class="input-wrap">
+          <span class="input-icon">👤</span>
+          <input type="text" name="username" class="form-control" placeholder="admin" autocomplete="username" required>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">كلمة المرور</label>
+        <div class="input-wrap">
+          <span class="input-icon">🔒</span>
+          <input type="password" name="password" id="passInput" class="form-control" placeholder="••••••••" autocomplete="current-password" required>
+          <span class="eye-btn" onclick="togglePass()">👁️</span>
+        </div>
+      </div>
+      <button type="submit" class="btn-login" id="loginBtn">🚀 تسجيل الدخول</button>
+    </form>
+
+    <div class="hint">
+      <p>بيانات الدخول الافتراضية:</p>
+      <p>المستخدم: <code>admin</code> &nbsp;|&nbsp; كلمة المرور: <code>password</code></p>
+    </div>
+  </div>
+
+  <div class="store-link">
+    <a href="../index.html">← العودة إلى الموقع الإلكتروني</a>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/axios@1.6.0/dist/axios.min.js"></script>
+<script>
+  function togglePass() {
+    const i = document.getElementById('passInput');
+    i.type = i.type === 'password' ? 'text' : 'password';
+  }
+
+  function showToast(msg, type='e') {
+    const c = document.getElementById('toastBox');
+    const el = document.createElement('div');
+    el.className = `toast ${type}`;
+    el.innerHTML = `<span style="font-size:18px">${type==='s'?'✅':'❌'}</span><span style="font-size:14px">${msg}</span>`;
+    c.appendChild(el);
+    setTimeout(() => el.remove(), 3500);
+  }
+
+  async function doLogin(e) {
+    e.preventDefault();
+    const f = e.target;
+    const btn = document.getElementById('loginBtn');
+    btn.disabled = true; btn.textContent = 'جارٍ الدخول...';
+    try {
+      const r = await axios.post('api/login.php?action=login',
+        { username: f.username.value, password: f.password.value },
+        { withCredentials: true });
+      if (r.data.success) {
+        showToast(r.data.message, 's');
+        setTimeout(() => window.location.href = 'dashboard.html', 700);
+      } else {
+        showToast(r.data.message);
+      }
+    } catch(err) { showToast('فشل الاتصال بالخادم'); }
+    finally { btn.disabled=false; btn.textContent='🚀 تسجيل الدخول'; }
+  }
+
+  // Auto-redirect if already logged in
+  (async () => {
+    try {
+      const r = await axios.get('api/login.php?action=check', { withCredentials: true });
+      if (r.data.authenticated) window.location.href = 'dashboard.html';
+    } catch(e) {}
+  })();
+</script>
+</body>
+</html>

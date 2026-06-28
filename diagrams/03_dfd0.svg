@@ -1,0 +1,106 @@
+<svg width="1200" height="620" viewBox="0 0 1200 620" xmlns="http://www.w3.org/2000/svg" font-family="Arial,sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M2 2L10 6L2 10" fill="none" stroke="#444" stroke-width="2" stroke-linecap="round"/>
+    </marker>
+    <filter id="sh"><feDropShadow dx="2" dy="3" stdDeviation="3" flood-color="#00000018"/></filter>
+  </defs>
+  <rect width="1200" height="620" fill="#f0f4f8" rx="12"/>
+  <rect x="0" y="0" width="1200" height="54" rx="12" fill="#c0392b"/>
+  <rect x="0" y="38" width="1200" height="16" fill="#c0392b"/>
+  <text x="600" y="34" text-anchor="middle" font-size="20" font-weight="bold" fill="white">مخطط تدفق البيانات — المستوى الصفري (DFD Level 0 — Context Diagram)</text>
+
+  <!-- Admin entity -->
+  <ellipse cx="130" cy="290" rx="100" ry="60" fill="#dbeafe" stroke="#1565c0" stroke-width="2.5" filter="url(#sh)"/>
+  <text x="130" y="283" text-anchor="middle" font-size="15" font-weight="bold" fill="#1565c0">الأدمن</text>
+  <text x="130" y="302" text-anchor="middle" font-size="12" fill="#555">Admin</text>
+  <text x="130" y="320" text-anchor="middle" font-size="11" fill="#888">مدير النظام</text>
+
+  <!-- Customer entity -->
+  <ellipse cx="130" cy="490" rx="100" ry="56" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2.5" filter="url(#sh)"/>
+  <text x="130" y="483" text-anchor="middle" font-size="15" font-weight="bold" fill="#2e7d32">العميل</text>
+  <text x="130" y="502" text-anchor="middle" font-size="12" fill="#555">Customer</text>
+  <text x="130" y="520" text-anchor="middle" font-size="11" fill="#888">مستخدم الموقع</text>
+
+  <!-- Central system -->
+  <circle cx="550" cy="310" r="130" fill="white" stroke="#c0392b" stroke-width="3" filter="url(#sh)"/>
+  <circle cx="550" cy="310" r="126" fill="#fff5f5" stroke="none"/>
+  <text x="550" y="285" text-anchor="middle" font-size="17" font-weight="bold" fill="#c0392b">نظام إدارة</text>
+  <text x="550" y="308" text-anchor="middle" font-size="17" font-weight="bold" fill="#c0392b">السيارات</text>
+  <text x="550" y="330" text-anchor="middle" font-size="15" font-weight="bold" fill="#c0392b">والتجارة</text>
+  <text x="550" y="352" text-anchor="middle" font-size="15" font-weight="bold" fill="#c0392b">الإلكترونية</text>
+  <text x="550" y="376" text-anchor="middle" font-size="12" fill="#888">P0 — المستوى الكلي</text>
+
+  <!-- DB store -->
+  <rect x="880" y="260" width="180" height="60" rx="5" fill="#fff9e6" stroke="#e65100" stroke-width="2.5" filter="url(#sh)"/>
+  <line x1="880" y1="276" x2="1060" y2="276" stroke="#e65100" stroke-width="2"/>
+  <text x="970" y="298" text-anchor="middle" font-size="14" font-weight="bold" fill="#e65100">قاعدة البيانات</text>
+  <text x="970" y="314" text-anchor="middle" font-size="12" fill="#888">MySQL — 10 جداول</text>
+
+  <!-- Uploads store -->
+  <rect x="880" y="356" width="180" height="56" rx="5" fill="#fce4ec" stroke="#c62828" stroke-width="2.5" filter="url(#sh)"/>
+  <line x1="880" y1="370" x2="1060" y2="370" stroke="#c62828" stroke-width="2"/>
+  <text x="970" y="392" text-anchor="middle" font-size="14" font-weight="bold" fill="#c62828">مجلد الصور</text>
+  <text x="970" y="407" text-anchor="middle" font-size="12" fill="#888">uploads/cars/ + avatars/</text>
+
+  <!-- Email store -->
+  <rect x="880" y="438" width="180" height="56" rx="5" fill="#e3f2fd" stroke="#1565c0" stroke-width="2.5" filter="url(#sh)"/>
+  <line x1="880" y1="452" x2="1060" y2="452" stroke="#1565c0" stroke-width="2"/>
+  <text x="970" y="474" text-anchor="middle" font-size="14" font-weight="bold" fill="#1565c0">متصفح الويب</text>
+  <text x="970" y="489" text-anchor="middle" font-size="12" fill="#888">Browser + Axios</text>
+
+  <!-- ARROWS -->
+  <!-- Admin → System -->
+  <path d="M230 274 L418 272" fill="none" stroke="#1565c0" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="256" y="254" width="140" height="18" rx="4" fill="white" stroke="#1565c0" stroke-width="1"/>
+  <text x="326" y="267" text-anchor="middle" font-size="11" fill="#1565c0">طلبات CRUD + بيانات دخول</text>
+
+  <!-- System → Admin -->
+  <path d="M418 305 L230 305" fill="none" stroke="#2e7d32" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="256" y="308" width="140" height="18" rx="4" fill="white" stroke="#2e7d32" stroke-width="1"/>
+  <text x="326" y="321" text-anchor="middle" font-size="11" fill="#2e7d32">نتائج + تقارير + CSV</text>
+
+  <!-- Customer → System -->
+  <path d="M230 470 L418 380" fill="none" stroke="#2e7d32" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="224" y="410" width="130" height="18" rx="4" fill="white" stroke="#2e7d32" stroke-width="1"/>
+  <text x="289" y="423" text-anchor="middle" font-size="11" fill="#2e7d32">تسجيل + حجز + تقييم</text>
+
+  <!-- System → Customer -->
+  <path d="M418 400 L230 500" fill="none" stroke="#1565c0" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="296" y="455" width="130" height="18" rx="4" fill="white" stroke="#1565c0" stroke-width="1"/>
+  <text x="361" y="468" text-anchor="middle" font-size="11" fill="#1565c0">سيارات + طلبات + رسائل</text>
+
+  <!-- System ↔ DB -->
+  <path d="M678 296 L878 290" fill="none" stroke="#e65100" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="712" y="274" width="120" height="18" rx="4" fill="white" stroke="#e65100" stroke-width="1"/>
+  <text x="772" y="287" text-anchor="middle" font-size="11" fill="#e65100">SQL / حفظ بيانات</text>
+  <path d="M878 308 L678 316" fill="none" stroke="#e65100" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="712" y="314" width="120" height="18" rx="4" fill="white" stroke="#e65100" stroke-width="1"/>
+  <text x="772" y="327" text-anchor="middle" font-size="11" fill="#e65100">استرجاع البيانات</text>
+
+  <!-- System → Uploads -->
+  <path d="M678 360 L878 384" fill="none" stroke="#c62828" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="720" y="360" width="100" height="18" rx="4" fill="white" stroke="#c62828" stroke-width="1"/>
+  <text x="770" y="373" text-anchor="middle" font-size="11" fill="#c62828">رفع الصور</text>
+
+  <!-- System ↔ Browser -->
+  <path d="M678 390 L878 462" fill="none" stroke="#1565c0" stroke-width="2" marker-end="url(#arr)"/>
+  <path d="M878 476 L678 410" fill="none" stroke="#1565c0" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="720" y="428" width="110" height="18" rx="4" fill="white" stroke="#1565c0" stroke-width="1"/>
+  <text x="775" y="441" text-anchor="middle" font-size="11" fill="#1565c0">HTTP/JSON (Axios)</text>
+
+  <!-- Legend -->
+  <rect x="36" y="566" width="500" height="46" rx="8" fill="white" stroke="#ccc" stroke-width="1.5" filter="url(#sh)"/>
+  <text x="286" y="584" text-anchor="middle" font-size="12" font-weight="bold" fill="#333">مفتاح الرموز</text>
+  <ellipse cx="66" cy="600" rx="20" ry="12" fill="#dbeafe" stroke="#1565c0" stroke-width="1.5"/>
+  <text x="66" y="604" text-anchor="middle" font-size="10" fill="#1565c0">بيضاوي</text>
+  <text x="96" y="604" font-size="11" fill="#555">= جهة خارجية</text>
+  <circle cx="200" cy="600" r="14" fill="#fff5f5" stroke="#c0392b" stroke-width="1.5"/>
+  <text x="200" y="604" text-anchor="middle" font-size="10" fill="#c0392b">دائرة</text>
+  <text x="222" y="604" font-size="11" fill="#555">= نظام</text>
+  <rect x="290" y="590" width="60" height="20" rx="3" fill="#fff9e6" stroke="#e65100" stroke-width="1.5"/>
+  <line x1="290" y1="597" x2="350" y2="597" stroke="#e65100" stroke-width="1"/>
+  <text x="362" y="604" font-size="11" fill="#555">= مخزن بيانات</text>
+  <line x1="450" y1="600" x2="490" y2="600" stroke="#555" stroke-width="1.8" marker-end="url(#arr)"/>
+  <text x="498" y="604" font-size="11" fill="#555">= تدفق</text>
+</svg>

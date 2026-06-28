@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>المفضلة — معرض السيارات الوطني</title>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&family=Bebas+Neue&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="toast-container" id="toastContainer"></div>
+<div class="loading-overlay" id="loadingOverlay" style="display:none"><div class="spinner"></div></div>
+
+<!-- TOPBAR -->
+<div class="topbar"><div class="topbar-inner">
+  <div class="topbar-contact"><span>📞 <span class="site-phone"></span></span></div>
+  <div class="topbar-links"><a href="index.html">الرئيسية</a><a href="admin/login.html">الإدارة</a></div>
+</div></div>
+
+<!-- HEADER -->
+<header class="header"><div class="header-inner">
+  <a href="index.html" class="logo">
+    <div class="logo-icon">🚘</div>
+    <div class="logo-text"><span class="main site-name">CAR STORE</span><span class="sub">معرض السيارات</span></div>
+  </a>
+  <nav class="nav">
+    <a href="index.html">الرئيسية</a>
+    <a href="cars.html">السيارات</a>
+    <a href="cars.html?featured=1">المميزة</a>
+  </nav>
+  <div class="header-search">
+    <span class="s-icon">🔍</span>
+    <input type="text" placeholder="ابحث عن سيارة..." oninput="onHeaderSearch(this.value)">
+    <div id="searchDropdown" class="search-dropdown"></div>
+  </div>
+  <div class="header-actions">
+    <a href="wishlist.html" class="icon-btn active" title="المفضلة" style="color:var(--primary)">♥</a>
+    <a href="cart.html" class="icon-btn" style="position:relative">🛒<span class="badge-dot cart-count" style="display:none">0</span></a>
+    <button id="loginBtn" class="btn btn-primary btn-sm" onclick="openLoginModal()">تسجيل الدخول</button>
+    <div id="userMenu" style="display:none;align-items:center;gap:8px">
+      <a href="profile.html" class="btn btn-outline btn-sm">👤 <span id="userName"></span></a>
+      <button class="btn btn-sm" style="background:var(--bg-light);border:1px solid var(--border)" onclick="logout()">خروج</button>
+    </div>
+  </div>
+</div></header>
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb"><div class="bc-inner">
+  <a href="index.html">الرئيسية</a> <span>›</span> <span>المفضلة</span>
+</div></div>
+
+<!-- PAGE HEADER -->
+<div style="background:linear-gradient(135deg,#9d174d,#be185d);padding:28px 20px">
+  <div style="max-width:1200px;margin:auto">
+    <h1 style="color:white;font-size:28px;margin-bottom:4px">❤️ قائمة المفضلة</h1>
+    <p style="color:rgba(255,255,255,0.7);font-size:13px">السيارات التي أضفتها إلى المفضلة</p>
+  </div>
+</div>
+
+<div style="max-width:1200px;margin:28px auto;padding:0 20px">
+
+  <div id="notLoggedIn" style="display:none;text-align:center;padding:60px 20px">
+    <div style="font-size:70px;margin-bottom:16px">🔒</div>
+    <h2 style="margin-bottom:8px">تسجيل الدخول مطلوب</h2>
+    <p style="color:var(--text-muted);margin-bottom:20px">يجب تسجيل الدخول لعرض قائمة المفضلة</p>
+    <button class="btn btn-primary" onclick="openLoginModal()">تسجيل الدخول</button>
+    <a href="cars.html" class="btn btn-outline" style="margin-right:10px">تصفّح السيارات</a>
+  </div>
+
+  <div id="wishContent" style="display:none">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px">
+      <h3 id="wishCountTitle" style="font-size:16px;color:var(--text-muted)"></h3>
+      <button id="clearAllBtn" class="btn btn-sm" style="background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.2);color:#ef4444" onclick="clearAll()">🗑️ مسح الكل</button>
+    </div>
+    <div class="cars-grid" id="wishGrid">
+      <div class="empty"><div class="ei">🔄</div><h3>جارٍ التحميل...</h3></div>
+    </div>
+  </div>
+</div>
+
+<!-- ORDER MODAL -->
+<div class="modal-overlay" id="orderModal" style="display:none">
+  <div class="modal">
+    <div class="modal-header"><div class="modal-title">🚗 طلب حجز / شراء</div><div class="modal-close" onclick="closeModal('orderModal')">✕</div></div>
+    <div class="modal-body">
+      <input type="hidden" id="orderCarId">
+      <div style="background:var(--bg-light);border-radius:var(--r-md);padding:16px;margin-bottom:20px">
+        <div style="font-size:13px;color:var(--text-muted)">السيارة</div>
+        <div id="orderCarName" style="font-size:17px;font-weight:700;margin-top:4px"></div>
+        <div id="orderCarPrice" style="font-size:20px;font-weight:700;color:var(--primary);margin-top:6px"></div>
+      </div>
+      <div class="form-group"><label class="form-label">نوع الطلب</label>
+        <select id="orderType" class="form-control"><option value="حجز">🔖 حجز</option><option value="شراء">💰 شراء</option></select></div>
+      <div class="form-group"><label class="form-label">رقم الهاتف <span class="req">*</span></label>
+        <input type="tel" id="orderPhone" class="form-control" placeholder="09xxxxxxxxx"></div>
+      <div class="form-group"><label class="form-label">ملاحظات</label>
+        <textarea id="orderNotes" class="form-control" placeholder="ملاحظات..."></textarea></div>
+    </div>
+    <div class="modal-footer">
+      <button id="submitOrderBtn" class="btn btn-primary" onclick="submitOrder()">✅ تأكيد الطلب</button>
+      <button class="btn btn-outline" onclick="closeModal('orderModal')">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<!-- LOGIN MODAL -->
+<div class="modal-overlay" id="loginModal" style="display:none">
+  <div class="modal" style="max-width:460px">
+    <div class="modal-header"><div class="modal-title">🔑 تسجيل الدخول</div><div class="modal-close" onclick="closeModal('loginModal')">✕</div></div>
+    <div class="modal-body">
+      <form data-action="login" onsubmit="handleLogin(event)">
+        <div class="form-group"><label class="form-label">البريد الإلكتروني</label><input name="email" type="email" class="form-control" required></div>
+        <div class="form-group"><label class="form-label">كلمة المرور</label><input name="password" type="password" class="form-control" required></div>
+        <button type="submit" class="btn btn-primary btn-block">دخول</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<footer style="background:var(--secondary);color:rgba(255,255,255,0.6);text-align:center;padding:20px;font-size:13px;margin-top:40px">
+  جميع الحقوق محفوظة © 2024 — معرض السيارات الوطني
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/axios@1.6.0/dist/axios.min.js"></script>
+<script src="js/app.js"></script>
+<script>
+  let wishItems = [];
+
+  async function loadWishlist() {
+    loading(true);
+    try {
+      const r = await http.get(`${API.orders}?action=wish_list`);
+      if (r.data.success) {
+        wishItems = r.data.data || [];
+        renderWishlist();
+      }
+    } catch(e) { toast('فشل تحميل المفضلة', 'error'); }
+    finally { loading(false); }
+  }
+
+  function renderWishlist() {
+    const grid = document.getElementById('wishGrid');
+    const title = document.getElementById('wishCountTitle');
+    const clearBtn = document.getElementById('clearAllBtn');
+
+    title.textContent = `${wishItems.length} سيارة في المفضلة`;
+    clearBtn.style.display = wishItems.length ? 'flex' : 'none';
+
+    if (!wishItems.length) {
+      grid.innerHTML = `
+        <div class="empty" style="grid-column:1/-1">
+          <div class="ei">❤️</div>
+          <h3>قائمة المفضلة فارغة</h3>
+          <p>أضف السيارات التي تعجبك إلى المفضلة</p>
+          <a href="cars.html" class="btn btn-primary" style="margin-top:12px">تصفّح السيارات</a>
+        </div>`;
+      return;
+    }
+
+    grid.innerHTML = wishItems.map(car => `
+      <div class="car-card" data-id="${car.id}">
+        <div class="car-img">
+          ${car.image_url ? `<img src="${car.image_url}" alt="${car.brand} ${car.model}" loading="lazy">` : '<div class="car-img-placeholder">🚗</div>'}
+          <span class="car-badge badge-${car.status === 'متاح' ? 'available' : car.status === 'محجوز' ? 'reserved' : 'sold'}">${car.status}</span>
+          <button class="car-wish-btn active" onclick="removeWish(${car.id},this)" title="إزالة من المفضلة" style="color:#ef4444">♥</button>
+        </div>
+        <div class="car-info">
+          <div class="car-brand">${car.brand}</div>
+          <div class="car-name">${car.model} ${car.year}</div>
+          <div class="car-specs">
+            <span class="spec">⛽ ${car.fuel_type}</span>
+            <span class="spec">⚙️ ${car.transmission}</span>
+            <span class="spec">📍 ${fNum(car.mileage)} كم</span>
+          </div>
+          <div class="car-price-row">
+            <div class="car-price">${fPrice(car.price)}</div>
+          </div>
+          <div class="car-actions">
+            <a href="car-detail.html?id=${car.id}" class="btn btn-outline btn-sm" style="flex:1;justify-content:center">التفاصيل</a>
+            ${car.status === 'متاح' ? `<button class="btn btn-primary btn-sm" onclick="quickOrder(${car.id},'${car.brand} ${car.model}',${car.price})">احجز</button>` : ''}
+            <button class="btn btn-sm" style="background:var(--bg-light);border:1px solid var(--border)" onclick="addToCart(${car.id})" title="أضف للسلة">🛒</button>
+          </div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  async function removeWish(carId, btn) {
+    try {
+      const r = await http.post(`${API.orders}?action=wish_remove`, { car_id: carId });
+      if (r.data.success) {
+        toast('حُذف من المفضلة', 'info');
+        wishItems = wishItems.filter(c => c.id != carId);
+        renderWishlist();
+      }
+    } catch(e) { toast('فشل الحذف', 'error'); }
+  }
+
+  async function clearAll() {
+    if (!confirm('هل تريد مسح جميع السيارات من المفضلة؟')) return;
+    for (const c of wishItems) {
+      await http.post(`${API.orders}?action=wish_remove`, { car_id: c.id }).catch(()=>{});
+    }
+    wishItems = [];
+    renderWishlist();
+    toast('تم مسح المفضلة', 'info');
+  }
+
+  document.addEventListener('DOMContentLoaded', async () => {
+    await checkAuth();
+    loadSettings();
+    if (!state.customer) {
+      document.getElementById('notLoggedIn').style.display = 'block';
+    } else {
+      document.getElementById('wishContent').style.display = 'block';
+      loadWishlist();
+    }
+  });
+</script>
+</body>
+</html>
